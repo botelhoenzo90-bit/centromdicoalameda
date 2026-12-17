@@ -1,0 +1,25 @@
+- [x] Adicionar as quatro fotos restantes aos procedimentos correspondentes
+- [x] Aplicar a imagem da clínica e a foto da Jaqueline
+- [x] Trocar o ícone do botão flutuante pelo WhatsApp enviado
+- [x] Centralizar o conteúdo e reduzir espaços vazios
+- [x] Verificar em computador e celular
+- [x] Conectar a conta do Google Search Console
+- [x] Preparar a confirmação do Google e o mapa de páginas
+- [x] Publicar a confirmação e verificar o site no Google
+- [x] Enviar o mapa de páginas ao Google
+- [x] Adicionar as seis fotos clínicas na seção antes e depois
+- [x] Colocar as seis novas fotos na seção antes e depois
+- [x] Centralizar os tópicos da seção quando procurar apoio e quadrar a logomarca do rodapé
+- [x] Colocar as dez novas fotos na seção antes e depois
+- [x] Colocar as três fotos restantes na seção antes e depois
+- [x] Trocar a imagem da seção "Prazer, sou Fátima" pela nova ilustração, sem recorte
+- [x] Trocar a ilustração da seção "Prazer, sou Fátima" pela versão mais recente
+- [x] Trocar "Clínica Naamã" por "Clínica Domiciliar Naamã" em todo o site
+- [x] Colocar as duas novas sequências de evolução (10 fotos) na seção antes e depois
+- [x] Colocar a nova sequência de 4 etapas (ferida profunda no calcanhar) na seção antes e depois
+- [x] Colocar os quatro vídeos na seção HISTÓRIAS DE CUIDADO
+- [x] Trocar a foto de acompanhamento do coto e identificar Edelaine (RT) e Fátima com seus registros COREN-SP
+- [x] Remover o card "Evolução de uma ferida entre os dedos do pé" e adicionar as quatro fotos novas da sola do pé
+- [x] Trocar a foto do card "Ferida profunda em coto de amputação" pela nova, exibida inteira
+- [x] Colocar as fotos da mão e do dedo do pé em ordem de evolução e tirar as fotos repetidas
+- [x] Remover o card "Acompanhamento de uma ferida na sola do pé" e as fotos dele
