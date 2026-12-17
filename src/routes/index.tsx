@@ -83,12 +83,7 @@ function Index() {
             </div>
             <div className="hero-points"><span><Check/> Diversas especialidades</span><span><Check/> Consultas e exames</span><span><Check/> Localização central</span></div>
           </div>
-          <div className="clinic-photo-placeholder" aria-label="Espaço reservado para fotografia da clínica">
-            <div className="placeholder-icon"><Building2 size={36}/></div>
-            <strong>FOTO DA CLÍNICA</strong>
-            <span>Espaço reservado para inserir uma imagem real do Centro Médico Alameda</span>
-            <div className="placeholder-corner">CENTRO MÉDICO ALAMEDA</div>
-          </div>
+          <div className="clinic-photo-visual"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Ambiente moderno de clínica médica"/><div className="photo-floating-card"><span className="photo-card-icon"><HeartPulse size={22}/></span><div><strong>Cuidado completo</strong><small>Consultas e exames em um só lugar</small></div></div><div className="photo-shade"/></div>
         </div>
       </section>
 
@@ -96,11 +91,7 @@ function Index() {
 
       <section className="alameda-section about-section" id="sobre">
         <div className="alameda-container about-grid">
-          <div className="about-photo-placeholder">
-            <div className="placeholder-icon"><Users size={34}/></div>
-            <strong>IMAGEM DA EQUIPE</strong>
-            <span>Espaço reservado para foto da equipe ou das instalações</span>
-          </div>
+          <div className="about-photo-visual"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85" alt="Profissional de saúde em atendimento"/><div className="about-photo-badge"><ShieldCheck size={19}/> Atenção em cada etapa</div></div>
           <div className="about-copy">
             <span className="alameda-kicker">CENTRO MÉDICO ALAMEDA</span>
             <h2>Um espaço completo para cuidar da sua <em>saúde.</em></h2>
@@ -119,21 +110,9 @@ function Index() {
             <h2>Especialidades médicas para diferentes <em>necessidades.</em></h2>
             <p>Encontre atendimento em diversas áreas da saúde, com praticidade e cuidado em um só lugar.</p>
           </div>
-          <div className="specialty-grid">{specialties.map((item, i) => <article className="specialty-card" key={item}><span className="specialty-icon"><Stethoscope size={21}/></span><div><small>ESPECIALIDADE {String(i+1).padStart(2,"0")}</small><h3>{item}</h3></div><ArrowRight size={17} className="specialty-arrow"/></article>)}</div>
+          <div className="specialty-carousel-window"><div className="specialty-carousel-track">{[...specialties,...specialties].map((item,i) => <article className="specialty-slide" key={item+i}><span className="specialty-icon"><Stethoscope size={23}/></span><small>ATENDIMENTO ESPECIALIZADO</small><h3>{item}</h3><span className="specialty-slide-link">Saiba mais <ArrowRight size={15}/></span></article>)}</div></div>
           <div className="section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações sobre agendamento de consulta e especialidades disponíveis.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
         </div>
-      </section>
-
-      <section className="alameda-section procedure-section" id="procedimentos">
-        <div className="alameda-container">
-          <div className="alameda-section-heading">
-            <span className="alameda-kicker">ESTRUTURA E ATENDIMENTO</span>
-            <h2>Conheça nossos <em>procedimentos.</em></h2>
-            <p>Um espaço reservado para apresentar, em imagens, os procedimentos e ambientes de atendimento da clínica.</p>
-          </div>
-        </div>
-        <div className="alameda-carousel-window"><div className="alameda-carousel-track">{[...procedureSlides,...procedureSlides].map((item,i)=><article className="alameda-image-card" key={item+i}><div className="image-placeholder"><ScanLine size={30}/><span>FOTO DO PROCEDIMENTO</span></div><div><small>ATENDIMENTO ALAMEDA</small><h3>{item}</h3></div></article>)}</div></div>
-        <div className="alameda-container section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de saber mais sobre os procedimentos realizados no Centro Médico Alameda.")}><MessageCircle size={17}/> Saiba mais pelo WhatsApp</button></div>
       </section>
 
       <section className="alameda-section exams-section" id="exames">
@@ -144,7 +123,7 @@ function Index() {
             <p>Consulte os exames disponíveis e entre em contato para informações sobre agendamento e preparo.</p>
           </div>
         </div>
-        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><div className="exam-placeholder"><FlaskConical size={29}/><span>IMAGEM DO EXAME</span></div><h3>{item}</h3></article>)}</div></div>
+        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><div className="exam-placeholder"><img src={["https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=700&q=80","https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=80","https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80","https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=700&q=80"][i%4]} alt={`Imagem ilustrativa de ${item}`}/></div><h3>{item}</h3></article>)}</div></div>
         <div className="alameda-container exams-note"><span><ClipboardList size={18}/> A necessidade de preparo varia conforme o exame. Confirme as orientações com nossa equipe.</span><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações e agendamento de exames no Centro Médico Alameda.")}>Agendar um exame <ArrowRight size={17}/></button></div>
       </section>
 
