@@ -1014,3 +1014,90 @@ body,.jt-site{background:#fffdf9;color:#25384a}
  .alameda-floating-wa{width:52px;height:52px;right:15px;bottom:15px}
 }
 @media(prefers-reduced-motion:reduce){.alameda-carousel-track{animation:none!important}.alameda-site *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* ===== Refinamento visual: cinza com azul-petroleo e verde-agua ===== */
+.alameda-site{
+ --a-teal:#168f98;--a-teal-dark:#08727c;--a-teal-soft:#e1f2f2;
+ --a-blue:#477f96;--a-blue-soft:#e8f1f5;--a-mint:#eaf5f0;
+ --a-accent:#c5a66a;
+}
+.alameda-topbar{background:#34434a}
+.alameda-header{box-shadow:0 5px 22px rgba(38,59,65,.055)}
+.alameda-brand .brand-symbol{border-color:#168f98;color:#168f98;background:#e8f5f4}
+.alameda-brand strong b{color:#168f98}
+.alameda-brand small{color:#75858a}
+.alameda-header nav a{transition:color .2s}
+.alameda-header nav a:hover{color:#168f98}
+.alameda-btn{background:linear-gradient(135deg,#168f98,#08727c);border-color:#08727c;box-shadow:0 9px 22px rgba(8,114,124,.2)}
+.alameda-btn:hover{background:linear-gradient(135deg,#08727c,#075d66);box-shadow:0 12px 25px rgba(8,114,124,.25)}
+.alameda-btn.outline{color:#08727c!important;border-color:#8fc5c7}
+.alameda-btn.outline:hover{background:#e5f3f3}
+.alameda-btn.light{background:#fff;color:#08727c!important;border-color:#fff}
+.alameda-hero{position:relative;background:radial-gradient(ellipse at 85% 18%,rgba(22,143,152,.13),transparent 36%),linear-gradient(115deg,#f0f4f5 0%,#fff 55%,#edf5f5 100%)}
+.alameda-hero:after{content:"";position:absolute;width:230px;height:230px;right:-100px;bottom:-120px;border:34px solid rgba(22,143,152,.08);border-radius:50%;pointer-events:none}
+.alameda-kicker{color:#16818a}
+.alameda-kicker>span{background:#1aa0a4;box-shadow:0 0 0 5px rgba(22,143,152,.12)}
+.hero-content h1 em,.alameda-section-heading h2 em,.about-copy h2 em,.care-layout h2 em,.location-copy h2 em,.alameda-final h2 em{color:#168f98}
+.hero-points svg{color:#168f98}
+.clinic-photo-placeholder,.about-photo-placeholder{border:1.5px dashed #83b9bb;background:radial-gradient(circle at 20% 20%,#d9eeee,transparent 42%),linear-gradient(145deg,#e6edef,#f6f9f9);color:#4d7075}
+.placeholder-icon{background:#fff;color:#168f98;box-shadow:0 9px 25px rgba(22,143,152,.15)}
+.placeholder-corner{color:#16818a}
+.alameda-ribbon{background:linear-gradient(100deg,#3d5962,#16818a)}
+.ribbon-inner svg{color:#c5e8e7}
+.about-section{background:#fff}
+.about-stats strong{color:#168f98}
+.specialties-section{background:linear-gradient(180deg,#f1f6f6,#f7f8f9)}
+.specialty-card{border-color:#e0e9e9;box-shadow:0 8px 22px rgba(38,73,77,.055)}
+.specialty-card:nth-child(3n+1) .specialty-icon{background:#e1f2f2;color:#168f98}
+.specialty-card:nth-child(3n+2) .specialty-icon{background:#e8f1f5;color:#477f96}
+.specialty-card:nth-child(3n) .specialty-icon{background:#f3eee3;color:#a8874d}
+.specialty-card:hover{border-color:#8fc5c7;box-shadow:0 12px 25px rgba(22,143,152,.11)}
+.specialty-card small{color:#16818a}
+.specialty-arrow{color:#168f98}
+.procedure-section{background:#fff}
+.alameda-image-card,.exam-image-card{border-color:#dce8e8;box-shadow:0 12px 28px rgba(40,74,78,.1);transition:transform .25s,box-shadow .25s}
+.alameda-image-card:hover,.exam-image-card:hover{transform:translateY(-5px);box-shadow:0 18px 32px rgba(40,74,78,.16)}
+.procedure-card-image,.exam-card-image{filter:saturate(1.04) contrast(1.02)}
+.image-card-copy,.exam-card-copy{background:linear-gradient(180deg,#fff,#f5f9f9)}
+.image-card-copy small,.exam-card-copy small{color:#16818a}
+.exams-section{background:linear-gradient(180deg,#eaf3f4,#f5f7f8)}
+.exams-note>span{color:#60777c}
+.exams-note>span svg{color:#168f98}
+.care-section{position:relative;background:radial-gradient(circle at 12% 90%,rgba(90,183,181,.22),transparent 32%),linear-gradient(115deg,#344c55,#087782);overflow:hidden}
+.care-section:after{content:"";position:absolute;right:-90px;top:-120px;width:300px;height:300px;border:45px solid rgba(255,255,255,.06);border-radius:50%;pointer-events:none}
+.care-layout .alameda-kicker{color:#b9e7e4}
+.care-layout h2 em{color:#a6e0dc}
+.care-feature-grid article{background:rgba(255,255,255,.1);border-color:rgba(205,244,241,.24);backdrop-filter:blur(5px)}
+.care-feature-grid article:nth-child(odd)>svg{color:#a7e1dd}
+.care-feature-grid article:nth-child(even)>svg{color:#d8e8f4}
+.reviews-section{background:linear-gradient(180deg,#f1f6f6,#fff)}
+.review-placeholder-card{border-color:#dce9e9;box-shadow:0 10px 26px rgba(40,74,78,.07);border-radius:24px}
+.review-placeholder-stars{color:#c39b50}
+.review-quote-mark{color:#168f98}
+.review-avatar{background:#e1f2f2;color:#168f98}
+.review-placeholder-author strong{color:#3f5960}
+.location-section{background:#fff}
+.location-detail>svg{color:#168f98}
+.location-detail small{color:#16818a}
+.alameda-map{border-color:#cbdfe0;box-shadow:0 14px 32px rgba(33,85,91,.12)}
+.alameda-map iframe{filter:none}
+.faq-section{background:linear-gradient(135deg,#f0f5f6,#f7f8f9)}
+.alameda-faq{border-color:#d8e5e6}
+.alameda-faq>button{color:#40535a}
+.alameda-faq>button svg{color:#168f98}
+.alameda-faq.active>button{color:#08727c}
+.alameda-final{background:radial-gradient(circle at 85% 20%,rgba(121,207,203,.2),transparent 32%),linear-gradient(110deg,#344b54,#087782)}
+.alameda-final .alameda-kicker{color:#b9e7e4}
+.alameda-final h2 em{color:#a6e0dc}
+.alameda-footer{background:#29383e}
+.alameda-footer .brand-symbol{border-color:#75c4c3;color:#a7e1dd;background:rgba(255,255,255,.06)}
+.footer-brand strong b{color:#8bd0ce}
+.alameda-floating-wa{background:#168f98;border:3px solid #fff;box-shadow:0 9px 26px rgba(8,114,124,.32)}
+.alameda-floating-wa:hover{background:#08727c}
+@media(max-width:760px){
+ .alameda-hero{background:radial-gradient(ellipse at 100% 12%,rgba(22,143,152,.13),transparent 38%),linear-gradient(145deg,#f0f5f5,#fff)}
+ .alameda-btn{box-shadow:0 7px 17px rgba(8,114,124,.17)}
+ .care-section{background:linear-gradient(145deg,#344c55,#087782)}
+ .alameda-map{border-radius:20px}
+}
