@@ -35,9 +35,21 @@ const exams = [
   "Urofluxometria", "Urodinâmica"
 ];
 const procedureSlides = [
-  "Consultas médicas", "Procedimentos clínicos", "Avaliações especializadas",
-  "Atendimento multiprofissional", "Coleta e análises clínicas"
+  { title: "Consultas médicas", image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85" },
+  { title: "Procedimentos clínicos", image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85" },
+  { title: "Avaliações especializadas", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
+  { title: "Atendimento multiprofissional", image: "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85" },
+  { title: "Coleta e análises clínicas", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85" }
 ];
+const examImages = [
+  "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85"
+];
+const reviewSlots = ["Avaliação de paciente 1", "Avaliação de paciente 2", "Avaliação de paciente 3", "Avaliação de paciente 4"];
 const faqItems = [
   ["Quais especialidades estão disponíveis?", "O Centro Médico Alameda reúne diversas especialidades médicas. Consulte a lista nesta página e entre em contato para confirmar disponibilidade e horários."],
   ["Quais exames posso realizar na clínica?", "A clínica oferece exames de imagem, exames funcionais, procedimentos diagnósticos e exames laboratoriais. Fale com a equipe para confirmar preparo, agendamento e disponibilidade."],
@@ -132,7 +144,7 @@ function Index() {
             <p>Um espaço reservado para apresentar, em imagens, os procedimentos e ambientes de atendimento da clínica.</p>
           </div>
         </div>
-        <div className="alameda-carousel-window"><div className="alameda-carousel-track">{[...procedureSlides,...procedureSlides].map((item,i)=><article className="alameda-image-card" key={item+i}><div className="image-placeholder"><ScanLine size={30}/><span>FOTO DO PROCEDIMENTO</span></div><div><small>ATENDIMENTO ALAMEDA</small><h3>{item}</h3></div></article>)}</div></div>
+        <div className="alameda-carousel-window"><div className="alameda-carousel-track">{[...procedureSlides,...procedureSlides].map((item,i)=><article className="alameda-image-card" key={item.title+i}><img className="procedure-card-image" src={item.image} alt={item.title} loading="lazy"/><div className="image-card-copy"><small>ATENDIMENTO ALAMEDA</small><h3>{item.title}</h3></div></article>)}</div></div>
         <div className="alameda-container section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de saber mais sobre os procedimentos realizados no Centro Médico Alameda.")}><MessageCircle size={17}/> Saiba mais pelo WhatsApp</button></div>
       </section>
 
@@ -144,10 +156,24 @@ function Index() {
             <p>Consulte os exames disponíveis e entre em contato para informações sobre agendamento e preparo.</p>
           </div>
         </div>
-        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><div className="exam-placeholder"><FlaskConical size={29}/><span>IMAGEM DO EXAME</span></div><h3>{item}</h3></article>)}</div></div>
+        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><img className="exam-card-image" src={examImages[i % examImages.length]} alt={item} loading="lazy"/><div className="exam-card-copy"><small>EXAMES ALAMEDA</small><h3>{item}</h3></div></article>)}</div></div>
         <div className="alameda-container exams-note"><span><ClipboardList size={18}/> A necessidade de preparo varia conforme o exame. Confirme as orientações com nossa equipe.</span><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações e agendamento de exames no Centro Médico Alameda.")}>Agendar um exame <ArrowRight size={17}/></button></div>
       </section>
 
+
+      <section className="alameda-section reviews-section" id="avaliacoes">
+        <div className="alameda-container">
+          <div className="alameda-section-heading">
+            <span className="alameda-kicker">A EXPERIÊNCIA DE QUEM NOS PROCURA</span>
+            <h2>A sua confiança é parte do nosso <em>cuidado.</em></h2>
+            <p>As avaliações dos pacientes ajudam outras pessoas a conhecer o atendimento do Centro Médico Alameda.</p>
+          </div>
+        </div>
+        <div className="alameda-carousel-window reviews-window"><div className="alameda-carousel-track reviews-track">
+          {[...reviewSlots,...reviewSlots].map((item,i)=><article className="review-placeholder-card" key={item+i}><div className="review-placeholder-stars" aria-label="Espaço para nota da avaliação">★★★★★</div><span className="review-quote-mark">“</span><p>Espaço reservado para inserir uma avaliação real publicada por um paciente.</p><div className="review-placeholder-author"><span className="review-avatar"><Users size={18}/></span><div><strong>{item}</strong><small>Inserir nome ou identificação autorizada</small></div></div></article>)}
+        </div></div>
+        <div className="alameda-container section-center"><a className="alameda-btn outline" href="https://www.google.com/search?q=Centro+M%C3%A9dico+Alameda+Goi%C3%A2nia+avalia%C3%A7%C3%B5es" target="_blank" rel="noreferrer">Consultar avaliações no Google <ArrowRight size={17}/></a></div>
+      </section>
       <section className="alameda-section care-section">
         <div className="alameda-container care-layout">
           <div><span className="alameda-kicker">MAIS PRATICIDADE PARA VOCÊ</span><h2>Consultas e exames com mais facilidade no mesmo <em>endereço.</em></h2><p>Conte com uma estrutura que reúne diferentes especialidades e serviços diagnósticos para facilitar sua jornada de cuidado.</p><button className="alameda-btn light" onClick={() => contact("Olá! Gostaria de receber orientações para agendar atendimento.")}><MessageCircle size={17}/> Converse com a equipe</button></div>

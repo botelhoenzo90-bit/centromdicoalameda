@@ -838,3 +838,179 @@ body,.jt-site{background:#fffdf9;color:#25384a}
 .ba-wide-g .ba-stages .before-after-photo img,.ba-wide-h .ba-stages .before-after-photo img{position:static!important;width:100%!important;height:auto!important;object-fit:contain!important;display:block}
 @media(max-width:980px){.ba-wide-g .ba-stages,.ba-wide-h .ba-stages{grid-template-columns:1fr 1fr!important}}
 @media(max-width:760px){.ba-wide-g,.ba-wide-h{grid-column:1;grid-row:auto}}
+
+
+/* ===== Centro Médico Alameda | identidade cinza ===== */
+.alameda-site{--a-ink:#30343a;--a-muted:#697078;--a-gray:#626970;--a-gray-dark:#42484f;--a-gray-light:#eef0f2;--a-line:#dfe2e5;--a-white:#fff;--a-bg:#f7f8f9;overflow:hidden;background:#fff;color:var(--a-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.alameda-site *{box-sizing:border-box}
+.alameda-container{width:min(1160px,calc(100% - 44px));margin-inline:auto}
+.alameda-site a{color:inherit;text-decoration:none}
+.alameda-site button{font:inherit;cursor:pointer}
+.alameda-topbar{background:#3f454c;color:#fff;font-size:12px}
+.topbar-inner{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.topbar-inner>span,.topbar-inner>div,.topbar-inner a{display:flex;align-items:center;gap:8px}
+.topbar-inner>div{gap:22px}.topbar-inner i{width:3px;height:3px;background:#c8cdd1;border-radius:50%}
+.alameda-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--a-line)}
+.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.alameda-brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-symbol{width:42px;height:42px;border:2px solid #697078;border-radius:50%;display:grid;place-items:center;color:#555c64}
+.plus-mark{font-size:35px;line-height:1;font-weight:300}
+.alameda-brand strong{display:block;font-size:13px;letter-spacing:1.2px;color:#3d4349}
+.alameda-brand strong b{color:#737b83}.alameda-brand small{display:block;margin-top:4px;font-size:9px;letter-spacing:2px;color:#838a91}
+.alameda-header nav{display:flex;align-items:center;gap:25px;font-size:12px;font-weight:600;color:#596169}
+.alameda-header nav a:hover{color:#20252a}
+.alameda-btn{min-height:48px;padding:0 22px;border:1px solid #50575e;border-radius:999px;background:#555d65;color:#fff!important;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 20px rgba(42,48,54,.13)}
+.alameda-btn:hover{transform:translateY(-2px);background:#3f464d;box-shadow:0 12px 24px rgba(42,48,54,.18)}
+.alameda-btn.small{min-height:42px;padding:0 17px;font-size:12px}
+.alameda-btn.outline{background:transparent;color:#4d555d!important;box-shadow:none;border-color:#aeb4ba}
+.alameda-btn.outline:hover{background:#eef0f2}
+.alameda-btn.light{background:#fff;color:#424950!important;border-color:#fff}
+.alameda-hero{padding:82px 0 76px;background:linear-gradient(120deg,#f7f8f9 0%,#fff 65%,#eef0f2 100%)}
+.hero-layout{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:64px}
+.alameda-kicker{display:inline-flex;align-items:center;gap:9px;color:#6b737b;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.alameda-kicker>span{width:8px;height:8px;background:#737b83;border-radius:50%}
+.hero-content h1{max-width:650px;margin:20px 0 18px;color:#343a40;font-size:clamp(42px,5.2vw,66px);font-weight:650;line-height:1.08;letter-spacing:-2.4px}
+.hero-content h1 em,.alameda-section-heading h2 em,.about-copy h2 em,.care-layout h2 em,.location-copy h2 em,.alameda-final h2 em{font-style:normal;color:#737b83}
+.hero-content>p{max-width:560px;color:#697078;font-size:16px;line-height:1.85;margin:0 0 26px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-points{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:28px;color:#606870;font-size:12px}
+.hero-points span{display:flex;align-items:center;gap:6px}.hero-points svg{width:15px;height:15px;color:#626a72}
+.clinic-photo-placeholder,.about-photo-placeholder{min-height:390px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:34px;border:1.5px dashed #aeb4ba;border-radius:30px;background:linear-gradient(145deg,#eceff1,#f8f9fa);color:#606870;text-align:center}
+.clinic-photo-placeholder:before,.about-photo-placeholder:before{content:"";position:absolute;inset:14px;border:1px solid rgba(125,133,141,.25);border-radius:22px;pointer-events:none}
+.placeholder-icon{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#727a82;box-shadow:0 8px 22px rgba(40,46,52,.08)}
+.clinic-photo-placeholder strong,.about-photo-placeholder strong{font-size:13px;letter-spacing:2px}
+.clinic-photo-placeholder>span,.about-photo-placeholder>span{max-width:270px;color:#838a91;font-size:13px;line-height:1.65}
+.placeholder-corner{position:absolute;bottom:25px;left:0;right:0;color:#8a9198;font-size:9px;letter-spacing:2px}
+.alameda-ribbon{background:#535b63;color:#fff}
+.ribbon-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ribbon-inner span{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.ribbon-inner svg{width:18px;height:18px;color:#d9dde0}
+.alameda-section{padding:86px 0}
+.about-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:72px}
+.about-photo-placeholder{min-height:420px}
+.about-copy h2,.care-layout h2,.location-copy h2,.faq-intro h2{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1.4px;color:#363c42;margin:16px 0}
+.about-copy>p,.care-layout p,.location-copy>p,.faq-intro>p{font-size:15px;line-height:1.85;color:#6b737b}
+.about-stats{display:flex;gap:0;margin:28px 0 26px;border-top:1px solid var(--a-line);border-bottom:1px solid var(--a-line);padding:17px 0}
+.about-stats>div{flex:1;display:flex;flex-direction:column;gap:4px}.about-stats>div+div{padding-left:22px;border-left:1px solid var(--a-line)}
+.about-stats strong{font-size:28px;color:#535b63}.about-stats span{font-size:11px;color:#7a828a}
+.specialties-section,.exams-section{background:#f5f6f7}
+.alameda-section-heading{max-width:760px;margin:0 auto 38px;text-align:center}
+.alameda-section-heading h2{margin:14px 0 12px;color:#363c42;font-size:clamp(30px,4vw,43px);line-height:1.17;letter-spacing:-1.2px}
+.alameda-section-heading p{margin:0;color:#737b83;font-size:14px;line-height:1.8}
+.specialty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.specialty-card{min-height:94px;display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid #e0e3e6;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(40,46,52,.035);transition:transform .2s,border-color .2s}
+.specialty-card:hover{transform:translateY(-3px);border-color:#aeb5bb}
+.specialty-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eef0f2;color:#626a72}
+.specialty-card small,.image-card-copy small,.exam-card-copy small{display:block;margin-bottom:5px;color:#9299a0;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.specialty-card h3{margin:0;color:#454c53;font-size:14px;line-height:1.4}
+.specialty-arrow{margin-left:auto;flex:none;color:#969da4}
+.section-center{display:flex;justify-content:center;margin-top:32px}
+.procedure-section{background:#fff}
+.alameda-carousel-window{width:100%;overflow:hidden;padding:4px 0 18px}
+.alameda-carousel-track{display:flex;width:max-content;gap:18px;animation:alameda-marquee 44s linear infinite;will-change:transform}
+.alameda-carousel-window:hover .alameda-carousel-track{animation-play-state:running}
+@keyframes alameda-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.alameda-image-card,.exam-image-card{width:300px;flex:none;overflow:hidden;border:1px solid #e2e5e8;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(35,41,47,.07)}
+.procedure-card-image,.exam-card-image{display:block;width:100%;height:205px;object-fit:cover;background:#e7eaed;filter:saturate(.72)}
+.image-card-copy,.exam-card-copy{padding:19px 20px 22px}
+.image-card-copy h3,.exam-card-copy h3{margin:0;color:#41484f;font-size:17px;line-height:1.4}
+.exams-section{background:#f4f5f6}
+.exams-window{padding-top:2px}
+.exam-image-card{width:260px}
+.exam-card-image{height:175px}
+.exams-note{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:26px}
+.exams-note>span{display:flex;align-items:center;gap:9px;color:#737b83;font-size:12px;line-height:1.6}
+.care-section{background:#4c545c;color:#fff}
+.care-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+.care-layout .alameda-kicker,.care-layout h2,.care-layout h2 em,.care-layout p{color:#fff}
+.care-layout p{opacity:.82;margin-bottom:26px}
+.care-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.care-feature-grid article{min-height:155px;padding:23px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.care-feature-grid article>svg{width:24px;height:24px;color:#e0e4e7}
+.care-feature-grid strong{font-size:16px}.care-feature-grid span{font-size:12px;line-height:1.6;color:#e1e4e7}
+.reviews-section{background:#f7f8f9}
+.reviews-window{padding:4px 0 18px}
+.reviews-track{animation-duration:52s}
+.review-placeholder-card{width:310px;min-height:225px;flex:none;padding:22px;border:1px solid #e1e4e7;border-radius:20px;background:#fff;box-shadow:0 9px 25px rgba(35,41,47,.055)}
+.review-placeholder-stars{color:#8a9299;letter-spacing:3px;font-size:17px}
+.review-quote-mark{display:block;height:24px;margin-top:8px;color:#b0b6bc;font-family:Georgia,serif;font-size:40px;line-height:1}
+.review-placeholder-card>p{min-height:52px;color:#6d757d;font-size:13px;line-height:1.65}
+.review-placeholder-author{display:flex;align-items:center;gap:10px;padding-top:13px;border-top:1px solid #eceef0}
+.review-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eef0f2;color:#7b838a}
+.review-placeholder-author strong,.review-placeholder-author small{display:block}
+.review-placeholder-author strong{font-size:11px;color:#4c535a}
+.review-placeholder-author small{margin-top:3px;color:#9299a0;font-size:9px}
+.location-section{background:#fff}
+.location-layout{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:48px}
+.location-detail{display:flex;align-items:flex-start;gap:13px;margin:23px 0}
+.location-detail>svg{width:20px;height:20px;flex:none;color:#737b83;margin-top:2px}
+.location-detail small,.location-detail strong,.location-detail span{display:block}
+.location-detail small{margin-bottom:5px;color:#959ca3;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.location-detail strong{color:#4b5259;font-size:13px}
+.location-detail span{margin-top:4px;color:#7a828a;font-size:12px}
+.alameda-map{height:430px;overflow:hidden;border:1px solid #dfe2e5;border-radius:24px;background:#eef0f2;box-shadow:0 12px 30px rgba(35,41,47,.08)}
+.alameda-map iframe{width:100%;height:100%;border:0;filter:grayscale(.7) contrast(.96)}
+.faq-section{background:#f4f5f6}
+.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:65px;align-items:start}
+.faq-intro h2{font-size:38px}
+.alameda-faq-list{border-top:1px solid #dfe2e5}
+.alameda-faq{border-bottom:1px solid #dfe2e5}
+.alameda-faq>button{width:100%;padding:20px 2px;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:15px;text-align:left;color:#454c53;font-size:14px;font-weight:700}
+.alameda-faq>button svg{flex:none;color:#7a828a;transition:transform .2s}
+.alameda-faq.active>button svg{transform:rotate(180deg)}
+.alameda-faq>p{margin:0;padding:0 28px 20px 2px;color:#737b83;font-size:13px;line-height:1.75}
+.alameda-final{padding:76px 0;background:#555d65;color:#fff;text-align:center}
+.alameda-final .alameda-kicker,.alameda-final h2,.alameda-final h2 em,.alameda-final p{color:#fff}
+.alameda-final h2{max-width:740px;margin:15px auto;font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1px}
+.alameda-final p{margin:0 auto 24px;color:#e0e4e7;font-size:14px}
+.alameda-footer{padding:42px 0 18px;background:#30363c;color:#fff}
+.footer-layout{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:35px;padding-bottom:28px}
+.footer-brand strong{color:#fff}.footer-brand strong b{color:#c2c8cd}.footer-brand small{color:#c0c6cb}
+.footer-brand .brand-symbol{border-color:#aeb5bb;color:#fff}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#d6dade;font-size:12px}
+.footer-contact>strong{margin-bottom:3px;color:#fff;font-size:13px}
+.footer-contact a,.footer-contact span{display:flex;align-items:center;gap:8px}
+.footer-bottom{padding-top:16px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:15px;color:#aeb5bb;font-size:10px}
+.alameda-floating-wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#626a72;color:#fff!important;box-shadow:0 8px 24px rgba(0,0,0,.22);border:2px solid #fff}
+.alameda-floating-wa:hover{background:#454c53;transform:translateY(-2px)}
+@media(max-width:980px){.alameda-header nav{gap:13px}.header-inner{gap:14px}.hero-layout{gap:35px}.about-grid{gap:38px}.specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-layout{gap:28px}.faq-layout{gap:35px}}
+@media(max-width:760px){
+ .alameda-container{width:min(100% - 34px,560px)}
+ .topbar-inner{padding:8px 0;align-items:flex-start;flex-direction:column;gap:7px}
+ .topbar-inner>div{gap:18px}
+ .header-inner{min-height:72px;flex-wrap:wrap}
+ .alameda-brand strong{font-size:11px}.brand-symbol{width:37px;height:37px}
+ .alameda-header nav{order:3;width:100%;justify-content:center;overflow:auto;padding:0 0 12px;gap:19px;font-size:11px}
+ .alameda-header .alameda-btn{min-height:38px;padding:0 12px;font-size:10px}
+ .alameda-hero{padding:54px 0 48px}
+ .hero-layout,.about-grid,.care-layout,.location-layout,.faq-layout{grid-template-columns:1fr;gap:30px}
+ .hero-content h1{font-size:clamp(39px,10vw,52px);letter-spacing:-1.7px}
+ .hero-content>p{font-size:14px}
+ .hero-buttons{align-items:stretch}.hero-buttons .alameda-btn{flex:1;min-width:0;padding:0 13px;font-size:11px}
+ .hero-points{gap:9px 13px;font-size:10px}
+ .clinic-photo-placeholder,.about-photo-placeholder{min-height:260px;border-radius:22px}
+ .ribbon-inner{min-height:0;padding:16px 0;display:grid;grid-template-columns:1fr;gap:12px}
+ .ribbon-inner span{font-size:11px}
+ .alameda-section{padding:60px 0}
+ .about-grid{gap:26px}.about-copy h2,.care-layout h2,.location-copy h2{font-size:34px}
+ .about-stats{margin:20px 0}.about-stats strong{font-size:24px}
+ .alameda-section-heading{margin-bottom:26px}.alameda-section-heading h2{font-size:31px}
+ .specialty-grid{grid-template-columns:1fr;gap:9px}
+ .specialty-card{min-height:78px;padding:13px;border-radius:15px}
+ .specialty-card h3{font-size:13px}
+ .alameda-image-card{width:260px}.procedure-card-image{height:175px}
+ .exam-image-card{width:230px}.exam-card-image{height:150px}
+ .exams-note{align-items:flex-start;flex-direction:column}
+ .care-layout{gap:28px}.care-feature-grid{gap:9px}
+ .care-feature-grid article{min-height:135px;padding:16px;border-radius:16px}
+ .review-placeholder-card{width:275px;min-height:215px;padding:18px}
+ .location-layout{gap:25px}.alameda-map{height:320px;border-radius:19px}
+ .faq-layout{gap:24px}.faq-intro h2{font-size:32px}
+ .alameda-final{padding:58px 0}.alameda-final h2{font-size:34px}
+ .footer-layout{grid-template-columns:1fr 1fr;gap:24px}
+ .footer-brand{grid-column:1/-1}
+ .footer-bottom{flex-direction:column;line-height:1.6}
+ .alameda-floating-wa{width:52px;height:52px;right:15px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){.alameda-carousel-track{animation:none!important}.alameda-site *{scroll-behavior:auto!important;transition:none!important}}
