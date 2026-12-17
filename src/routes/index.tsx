@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  Activity, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, FlaskConical,
+  ArrowRight, CalendarDays, Check, ChevronDown, Clock3, FlaskConical,
   HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine, ShieldCheck,
-  Stethoscope, Syringe, Users, Building2, ClipboardList, Star, Quote
+  Stethoscope, ClipboardList, Star, Quote
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
