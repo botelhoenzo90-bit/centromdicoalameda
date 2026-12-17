@@ -1029,3 +1029,13 @@ body,.jt-site{background:#fffdf9;color:#25384a}
  .specialty-card h3{font-size:13px}
  .alameda-header nav a{font-size:9px}
 }
+
+
+/* Isolamento de estilos herdados do site anterior */
+.alameda-site .faq-section{background:#f4f5f6!important}
+.alameda-site .location-section{background:#fff!important}
+.alameda-site .about-section{background:#fff!important}
+.alameda-site .specialties-section{background:#f4f5f6!important}
+.alameda-site .exams-section{background:#f3f4f5!important}
+.alameda-site .procedure-section{background:#fff!important}
+.alameda-site .care-section{background:#555c63!important}
