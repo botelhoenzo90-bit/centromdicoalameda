@@ -80,8 +80,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Centro Médico Alameda | Consultas e Exames em Goiânia" },
       { name: "description", content: "Consultas em diversas especialidades, exames clínicos e laboratoriais em Goiânia." },
-      { name: "author", content: "Jaqueline Teixeira" },
-      { name: "google-site-verification", content: "" },
       { property: "og:title", content: "Jaqueline Teixeira | Estética & Massoterapia" },
       { property: "og:description", content: "Estética e massoterapia com atendimento personalizado em Formosa-GO." },
       { property: "og:type", content: "website" },
