@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  ArrowRight, CalendarDays, Check, ChevronDown, Clock3, FlaskConical,
+  Activity, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, FlaskConical,
   HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine, ShieldCheck,
-  Stethoscope, ClipboardList, Star, Quote
+  Stethoscope, Syringe, Users, Building2, ClipboardList
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -65,7 +65,7 @@ function Index() {
             <span><strong>CENTRO MÉDICO <b>ALAMEDA</b></strong><small>POLICLÍNICA • GOIÂNIA</small></span>
           </a>
           <nav aria-label="Navegação principal">
-            <a href="#sobre">A clínica</a><a href="#especialidades">Especialidades</a><a href="#exames">Exames</a><a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a>
+            <a href="#sobre">A clínica</a><a href="#especialidades">Especialidades</a><a href="#exames">Exames</a><a href="#localizacao">Localização</a>
           </nav>
           <button className="alameda-btn small" onClick={() => contact("Olá! Gostaria de informações sobre consultas e agendamentos no Centro Médico Alameda.")}><CalendarDays size={17}/> Agendar atendimento</button>
         </div>
@@ -76,14 +76,19 @@ function Index() {
           <div className="hero-content">
             <span className="alameda-kicker"><span/> SAÚDE, CUIDADO E CONFIANÇA EM GOIÂNIA</span>
             <h1>Seu cuidado com a saúde em um só <em>lugar.</em></h1>
-            <p>O Centro Médico Alameda reúne consultas em diversas especialidades, exames de imagem, exames funcionais e análises laboratoriais. Um espaço pensado para tornar sua jornada de cuidado mais prática, com orientação da equipe desde o agendamento até as informações para sua consulta ou exame.</p>
+            <p>Consultas em diversas especialidades, exames clínicos e laboratoriais com praticidade, atenção e uma equipe preparada para cuidar de você.</p>
             <div className="hero-buttons">
               <button className="alameda-btn" onClick={() => contact("Olá! Gostaria de agendar uma consulta no Centro Médico Alameda.")}><MessageCircle size={18}/> Agende pelo WhatsApp</button>
               <a className="alameda-btn outline" href="#especialidades">Conheça a clínica <ArrowRight size={17}/></a>
             </div>
             <div className="hero-points"><span><Check/> Diversas especialidades</span><span><Check/> Consultas e exames</span><span><Check/> Localização central</span></div>
           </div>
-          <div className="clinic-photo-placeholder alameda-hero-photo"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1300&q=88" alt="Recepção de uma clínica médica moderna"/><div className="hero-photo-caption"><span><HeartPulse size={20}/></span><div><strong>Centro Médico Alameda</strong><small>Consultas e exames em Goiânia</small></div></div></div>
+          <div className="clinic-photo-placeholder" aria-label="Espaço reservado para fotografia da clínica">
+            <div className="placeholder-icon"><Building2 size={36}/></div>
+            <strong>FOTO DA CLÍNICA</strong>
+            <span>Espaço reservado para inserir uma imagem real do Centro Médico Alameda</span>
+            <div className="placeholder-corner">CENTRO MÉDICO ALAMEDA</div>
+          </div>
         </div>
       </section>
 
@@ -91,12 +96,16 @@ function Index() {
 
       <section className="alameda-section about-section" id="sobre">
         <div className="alameda-container about-grid">
-          <div className="about-photo-placeholder alameda-about-photo"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1100&q=88" alt="Profissional de saúde em ambiente clínico"/><div className="about-photo-caption">Atenção e cuidado em cada etapa</div></div>
+          <div className="about-photo-placeholder">
+            <div className="placeholder-icon"><Users size={34}/></div>
+            <strong>IMAGEM DA EQUIPE</strong>
+            <span>Espaço reservado para foto da equipe ou das instalações</span>
+          </div>
           <div className="about-copy">
             <span className="alameda-kicker">CENTRO MÉDICO ALAMEDA</span>
             <h2>Um espaço completo para cuidar da sua <em>saúde.</em></h2>
-            <p>O Centro Médico Alameda é uma policlínica localizada no Setor Oeste, em Goiânia, que reúne consultas médicas em diferentes especialidades, exames de imagem, exames funcionais e análises laboratoriais. A proposta é facilitar o acesso a diferentes serviços de saúde em um único endereço.</p>
-            <p>A clínica atende pessoas que buscam avaliação, prevenção, investigação diagnóstica e acompanhamento médico. Nossa equipe orienta cada paciente sobre a especialidade indicada, a disponibilidade de agenda e os cuidados necessários antes de cada exame.</p>
+            <p>O Centro Médico Alameda é uma policlínica em Goiânia que reúne consultas médicas, exames clínicos e laboratoriais em um só endereço.</p>
+            <p>Com diferentes especialidades e serviços diagnósticos, oferecemos mais praticidade para quem busca acompanhamento e cuidado em saúde.</p>
             <div className="about-stats"><div><strong>15</strong><span>Especialidades</span></div><div><strong>13</strong><span>Tipos de exames</span></div><div><strong>GO</strong><span>Goiânia</span></div></div>
             <button className="alameda-btn" onClick={() => contact("Olá! Gostaria de conhecer os atendimentos do Centro Médico Alameda.")}><MessageCircle size={17}/> Fale com nossa equipe</button>
           </div>
@@ -110,9 +119,21 @@ function Index() {
             <h2>Especialidades médicas para diferentes <em>necessidades.</em></h2>
             <p>Encontre atendimento em diversas áreas da saúde, com praticidade e cuidado em um só lugar.</p>
           </div>
-          <div className="specialty-carousel-window"><div className="specialty-carousel-track">{[...specialties,...specialties].map((item,i)=><article className="specialty-card specialty-slide" key={item+i}><span className="specialty-icon"><Stethoscope size={22}/></span><div><small>ATENDIMENTO ESPECIALIZADO</small><h3>{item}</h3></div><ArrowRight size={17} className="specialty-arrow"/></article>)}</div></div>
+          <div className="specialty-grid">{specialties.map((item, i) => <article className="specialty-card" key={item}><span className="specialty-icon"><Stethoscope size={21}/></span><div><small>ESPECIALIDADE {String(i+1).padStart(2,"0")}</small><h3>{item}</h3></div><ArrowRight size={17} className="specialty-arrow"/></article>)}</div>
           <div className="section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações sobre agendamento de consulta e especialidades disponíveis.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
         </div>
+      </section>
+
+      <section className="alameda-section procedure-section" id="procedimentos">
+        <div className="alameda-container">
+          <div className="alameda-section-heading">
+            <span className="alameda-kicker">ESTRUTURA E ATENDIMENTO</span>
+            <h2>Conheça nossos <em>procedimentos.</em></h2>
+            <p>Um espaço reservado para apresentar, em imagens, os procedimentos e ambientes de atendimento da clínica.</p>
+          </div>
+        </div>
+        <div className="alameda-carousel-window"><div className="alameda-carousel-track">{[...procedureSlides,...procedureSlides].map((item,i)=><article className="alameda-image-card" key={item+i}><div className="image-placeholder"><ScanLine size={30}/><span>FOTO DO PROCEDIMENTO</span></div><div><small>ATENDIMENTO ALAMEDA</small><h3>{item}</h3></div></article>)}</div></div>
+        <div className="alameda-container section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de saber mais sobre os procedimentos realizados no Centro Médico Alameda.")}><MessageCircle size={17}/> Saiba mais pelo WhatsApp</button></div>
       </section>
 
       <section className="alameda-section exams-section" id="exames">
@@ -123,7 +144,7 @@ function Index() {
             <p>Consulte os exames disponíveis e entre em contato para informações sobre agendamento e preparo.</p>
           </div>
         </div>
-        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><div className="exam-placeholder"><img src={["https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=700&q=85","https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=85","https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=85","https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=700&q=85"][i%4]} alt={`Imagem ilustrativa de ${item}`}/></div><h3>{item}</h3></article>)}</div></div>
+        <div className="alameda-carousel-window exams-window"><div className="alameda-carousel-track exams-track">{[...exams,...exams].map((item,i)=><article className="exam-image-card" key={item+i}><div className="exam-placeholder"><FlaskConical size={29}/><span>IMAGEM DO EXAME</span></div><h3>{item}</h3></article>)}</div></div>
         <div className="alameda-container exams-note"><span><ClipboardList size={18}/> A necessidade de preparo varia conforme o exame. Confirme as orientações com nossa equipe.</span><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações e agendamento de exames no Centro Médico Alameda.")}>Agendar um exame <ArrowRight size={17}/></button></div>
       </section>
 
@@ -143,23 +164,6 @@ function Index() {
             <a className="alameda-btn" href="https://www.google.com/maps/search/?api=1&query=Alameda+das+Rosas%2C+1429%2C+Setor+Oeste%2C+Goi%C3%A2nia%2C+GO" target="_blank" rel="noreferrer"><MapPin size={17}/> Abrir rota no Google Maps</a>
           </div>
           <div className="alameda-map"><iframe title="Localização do Centro Médico Alameda em Goiânia" src="https://maps.google.com/maps?q=Alameda%20das%20Rosas%2C%201429%2C%20Setor%20Oeste%2C%20Goi%C3%A2nia%2C%20GO&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/></div>
-        </div>
-      </section>
-
-      <section className="alameda-section reviews-section" id="avaliacoes">
-        <div className="alameda-container reviews-layout">
-          <div className="reviews-copy">
-            <span className="alameda-kicker">SUA OPINIÃO É IMPORTANTE</span>
-            <h2>A experiência de cada paciente merece ser <em>ouvida.</em></h2>
-            <p>Queremos que cada pessoa se sinta bem acolhida desde o primeiro contato até a realização da consulta ou exame. Confira as avaliações públicas do Centro Médico Alameda no Google e conheça a experiência compartilhada por outros pacientes.</p>
-            <a className="alameda-btn" href="https://www.google.com/maps/search/?api=1&query=Centro+M%C3%A9dico+Alameda+Alameda+das+Rosas+1429+Goi%C3%A2nia" target="_blank" rel="noreferrer"><Star size={17}/> Ver avaliações no Google</a>
-          </div>
-          <div className="reviews-panel">
-            <div className="reviews-panel-icon"><Quote size={28}/></div>
-            <h3>Seu feedback faz a diferença.</h3>
-            <p>As opiniões dos pacientes ajudam outras pessoas a conhecer a clínica e também nos ajudam a aprimorar continuamente o atendimento.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Centro+M%C3%A9dico+Alameda+Alameda+das+Rosas+1429+Goi%C3%A2nia" target="_blank" rel="noreferrer">Consultar opiniões públicas <ArrowRight size={16}/></a>
-          </div>
         </div>
       </section>
 
