@@ -30,6 +30,7 @@ import examImage11 from "@/assets/exame-quadrado-12-urofluxometria.png.asset.jso
 import examImage12 from "@/assets/exame-quadrado-13-urodinamica.png.asset.json";
 import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
 import clinicGardenPhoto from "@/assets/fachada-alameda-jardim.png.asset.json";
+import clinicShareImage from "@/assets/alameda-compartilhamento.jpg.asset.json";
 import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
 import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
 import {
@@ -47,6 +48,11 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Cuidado multidisciplinar, consultas e exames em um só endereço." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `https://centromedicoalameda.lovable.app${clinicShareImage.url}` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Logomarca do Centro Médico Alameda" },
+      { name: "twitter:image", content: `https://centromedicoalameda.lovable.app${clinicShareImage.url}` },
       { name: "theme-color", content: "#f1f3f4" }
     ]
   }),
@@ -109,7 +115,8 @@ function detailSpecialty(name: string) {
     "Reumatologia":"Especialidade que investiga e acompanha doenças inflamatórias e condições que afetam articulações, músculos e tecidos conjuntivos.",
     "Urologia":"Área médica dedicada à saúde do trato urinário de homens e mulheres e ao sistema reprodutor masculino."
   };
-  return summaries[name] ?? "Área de atendimento médico. Fale com a equipe para confirmar os profissionais, horários e informações disponíveis.";
+  const summary = summaries[name];
+  return summary ? `${summary} Durante a consulta, o profissional considera os sintomas, o histórico de saúde e as necessidades de cada pessoa para orientar a avaliação e o acompanhamento. Quando necessário, pode indicar exames complementares e um plano de cuidado individualizado.` : "Área de atendimento médico. Fale com a equipe para confirmar os profissionais, horários e informações disponíveis.";
 }
 
 const faqItems = [
@@ -249,7 +256,7 @@ function Index() {
           <div className="specialty-track exam-track">
             {[...exams,...exams].map(([name,image,description],i)=><article className="specialty-card exam-carousel-card" key={name+i} aria-hidden={i>=exams.length} inert={i>=exams.length}>
               <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1254} height={1254} loading="lazy"/>
-              <div className="specialty-copy"><h3>{name}</h3><p>{description}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+              <div className="specialty-copy"><h3>{name}</h3><p>{description}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:`${description} A indicação e a interpretação dos resultados devem considerar o histórico de saúde e a avaliação do profissional responsável. Antes de agendar, confirme com a equipe se há preparo específico e quais documentos levar.`,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
         </div>

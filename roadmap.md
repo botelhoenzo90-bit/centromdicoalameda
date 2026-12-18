@@ -1,5 +1,9 @@
 # Tarefas atuais
 
+- [x] Posicionar a foto acima dos botões e ampliar os resumos
+- [x] Usar a logomarca na aba e na imagem de compartilhamento
+- [x] Conferir apresentação, resumos e logomarca
+
 - [x] Trocar as 28 imagens dos carrosséis pelas versões quadradas
 - [x] Renovar os cartões com título e botão Ver resumo
 - [x] Ampliar textos pequenos em toda a página

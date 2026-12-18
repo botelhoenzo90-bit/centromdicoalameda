@@ -863,8 +863,10 @@ img{max-width:100%}
 .alameda-site .hero-premium .hero-layout{display:flex;flex-direction:column;align-items:center;gap:25px;text-align:center}
 .alameda-site .hero-premium .hero-copy{display:flex;flex-direction:column;align-items:center;width:100%;max-width:900px}
 .alameda-site .hero-premium .hero-copy>p{max-width:790px;margin-left:auto;margin-right:auto}
-.alameda-site .hero-premium .hero-photo-wrap{width:min(100%,690px);min-height:0;margin:0 auto}
-.alameda-site .hero-premium .hero-photo{width:100%;max-height:390px;object-fit:cover;object-position:center}
+.alameda-site .hero-premium .hero-photo-wrap{width:min(100%,540px);min-height:0;margin:26px auto 22px;order:0}
+.alameda-site .hero-premium .hero-photo{width:100%;height:auto;object-fit:contain;object-position:center}
+.alameda-site .detail-modal p{font-size:17px;line-height:1.85}
+.alameda-site .detail-modal{max-height:calc(100dvh - 40px);overflow-y:auto}
 .alameda-site .hero-premium .hero-actions{justify-content:center;margin-top:0}
 .alameda-site .specialties-section .specialty-card,.alameda-site .exams-section .specialty-card{height:390px;min-height:390px}
 .alameda-site .specialties-section .specialty-copy,.alameda-site .exams-section .specialty-copy{min-height:185px;justify-content:flex-start;gap:10px;padding:15px 16px}
@@ -873,7 +875,7 @@ img{max-width:100%}
 .alameda-site .specialties-section .summary-button,.alameda-site .exams-section .summary-button{margin-top:auto;min-height:36px;font-size:12px}
 @media(max-width:650px){
  .alameda-site .hero-premium .hero-layout{gap:20px}
- .alameda-site .hero-premium .hero-photo{max-height:260px;border-radius:18px}
+ .alameda-site .hero-premium .hero-photo{border-radius:18px}
  .alameda-site .hero-premium .hero-actions{width:100%;flex-direction:column;align-items:stretch}
  .alameda-site .hero-premium .hero-actions .button{width:100%;justify-content:center}
  .alameda-site .specialties-section .specialty-card,.alameda-site .exams-section .specialty-card{height:380px;min-height:380px}
