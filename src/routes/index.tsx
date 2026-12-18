@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
+import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
+import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
 import {
   ArrowRight, CalendarDays, ChevronDown, Clock3, ClipboardCheck,
   FlaskConical, HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine,
@@ -14,6 +17,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Centro Médico Alameda | Goiânia" },
       { property: "og:description", content: "Cuidado multidisciplinar, consultas e exames em um só endereço." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#f1f3f4" }
     ]
   }),
@@ -102,7 +106,7 @@ function Index() {
     const node = numbersRef.current;
     if (!node || typeof IntersectionObserver === "undefined") { setCountsVisible(true); return; }
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setCountsVisible(true); observer.disconnect(); }
+      if (entry?.isIntersecting) { setCountsVisible(true); observer.disconnect(); }
     }, { threshold: 0.35 });
     observer.observe(node);
     return () => observer.disconnect();
@@ -126,7 +130,7 @@ function Index() {
       <header className="site-header">
         <div className="site-container header-content">
           <a className="brand" href="#inicio" aria-label="Centro Médico Alameda - início">
-            <span className="brand-icon"><PlusMark/></span>
+            <span className="brand-logo"><img src={clinicLogo.url} alt="Logomarca do Centro Médico Alameda" width={1536} height={1024}/></span>
             <span className="brand-copy"><strong>Centro Médico <b>Alameda</b></strong><small>POLICLÍNICA • GOIÂNIA</small></span>
           </a>
           <nav className="main-nav" aria-label="Navegação principal">
@@ -154,7 +158,7 @@ function Index() {
             </div>
           </div>
           <div className="hero-photo-wrap">
-            <img className="hero-photo" src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1100&q=90" alt="Fachada e estrutura de uma clínica médica moderna, imagem ilustrativa" />
+            <img className="hero-photo" src={clinicPhoto.url} alt="Fachada do Centro Médico Alameda em Goiânia" width={640} height={640} fetchPriority="high" />
             <span className="hero-photo-location"><MapPin size={15}/> Setor Oeste · Goiânia</span>
             <a className="hero-float-card" href={WHATSAPP} target="_blank" rel="noreferrer"><span className="hero-float-icon"><MessageCircle size={19}/></span><span><strong>Agendamento rápido</strong><small>Chame no WhatsApp</small><b>(62) 98309-8161</b></span><ArrowRight className="hero-float-arrow" size={17}/></a>
           </div>
@@ -179,7 +183,7 @@ function Index() {
           </div>
           <div className="about-feature">
             <div className="about-image">
-              <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1200&q=88" alt="Ambiente de atendimento em uma clínica de saúde" loading="lazy"/>
+              <img src={clinicPhoto.url} alt="Foto da clínica Centro Médico Alameda" width={640} height={640} loading="lazy"/>
               
             </div>
             <div className="about-content">
@@ -350,7 +354,7 @@ function Index() {
 
       <footer className="site-footer">
         <div className="site-container footer-main">
-          <a className="brand footer-brand" href="#inicio"><span className="brand-icon"><PlusMark/></span><span className="brand-copy"><strong>Centro Médico <b>Alameda</b></strong><small>POLICLÍNICA • GOIÂNIA</small></span></a>
+          <a className="brand footer-brand" href="#inicio"><span className="brand-logo"><img src={clinicLogo.url} alt="Logomarca do Centro Médico Alameda" width={1536} height={1024} loading="lazy"/></span><span className="brand-copy"><strong>Centro Médico <b>Alameda</b></strong><small>POLICLÍNICA • GOIÂNIA</small></span></a>
           <div className="footer-column"><strong>Contato</strong><a href={PHONE}><Phone size={15}/> (62) 3285-7333</a><a href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={15}/> (62) 98309-8161</a></div>
           <div className="footer-column"><strong>Endereço</strong><span>Alameda das Rosas, nº 1429</span><span>Setor Oeste, Goiânia – GO</span></div>
           <div className="footer-column"><strong>Funcionamento</strong><span>Seg–Qui: 7h às 18h</span><span>Sexta: 7h às 17h</span></div>
@@ -369,11 +373,8 @@ function Index() {
           </div>
         </section>
       </div>}
-      <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Falar com o Centro Médico Alameda pelo WhatsApp"><MessageCircle size={25}/></a>
+      <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Falar com o Centro Médico Alameda pelo WhatsApp"><img src={whatsappImage.url} alt="" width={905} height={905}/></a>
     </main>
   );
 }
 
-function PlusMark() {
-  return <span className="plus-mark" aria-hidden="true">+</span>;
-}

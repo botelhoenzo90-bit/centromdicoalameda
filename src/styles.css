@@ -62,9 +62,9 @@ img{max-width:100%}
 .section-heading>p{max-width:680px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.8}
 .about-section{background:#fff}
 .about-feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:66px}
-.about-image{height:430px;position:relative;overflow:hidden;border-radius:22px;background:#e4e9e6;box-shadow:0 17px 40px rgba(36,48,41,.11)}
+.about-image{height:auto;position:relative;overflow:hidden;border-radius:22px;background:#e4e9e6;box-shadow:0 17px 40px rgba(36,48,41,.11)}
 .about-image:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(180deg,transparent,rgba(25,37,31,.38))}
-.about-image>img{width:100%;height:100%;display:block;object-fit:cover}
+.about-image>img{width:100%;height:auto;display:block;object-fit:contain}
 .image-label{position:absolute;z-index:1;left:20px;bottom:20px;display:flex;align-items:center;gap:11px;padding:13px 17px;border:1px solid rgba(255,255,255,.5);border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .image-label>svg{width:22px;height:22px;color:var(--green)}
 .image-label strong,.image-label small{display:block}
@@ -546,7 +546,7 @@ img{max-width:100%}
 .hero-stats strong{color:#0B1E5B;font:800 27px/1 'Sora',sans-serif}
 .hero-stats span{color:#5A657F;font:600 11px/1.5 'Public Sans',sans-serif}
 .hero-photo-wrap{position:relative;min-width:0;min-height:450px;border-radius:26px}
-.hero-photo{display:block;width:100%;height:450px;object-fit:cover;border:1px solid rgba(221,227,240,.9);border-radius:26px;box-shadow:0 24px 55px rgba(11,30,91,.14)}
+.hero-photo{display:block;width:100%;height:auto;object-fit:contain;border:1px solid rgba(221,227,240,.9);border-radius:26px;box-shadow:0 24px 55px rgba(11,30,91,.14)}
 .hero-photo-location{position:absolute;left:20px;top:20px;display:inline-flex;align-items:center;gap:7px;padding:11px 15px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(7,20,64,.88);color:#fff;font:700 11px 'Public Sans',sans-serif;backdrop-filter:blur(8px)}
 .hero-float-card{position:absolute;right:-22px;bottom:25px;display:flex;align-items:center;gap:12px;max-width:330px;padding:16px 18px;border:1px solid #DDE3F0;border-radius:17px;background:#fff;color:#16203C;box-shadow:0 16px 40px rgba(11,30,91,.16)}
 .hero-float-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:#e8f7ef;color:#12805C}
@@ -578,7 +578,7 @@ img{max-width:100%}
 .faq-premium .faq-item>p a{color:#12805C;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){
  .hero-layout{gap:34px}
- .hero-photo-wrap,.hero-photo{height:390px;min-height:390px}
+ .hero-photo-wrap{height:auto;min-height:0}
  .hero-float-card{right:-8px}
  .quick-info-premium .quick-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
  .quick-info-premium .quick-info-grid>div:nth-child(2){border-right:0}
@@ -597,8 +597,8 @@ img{max-width:100%}
  .hero-stats>div{padding:0 9px}
  .hero-stats strong{font-size:23px}
  .hero-stats span{font-size:9px;line-height:1.45}
- .hero-photo-wrap{order:1;min-height:310px;margin:0 0 16px}
- .hero-photo{height:310px;min-height:310px;border-radius:21px}
+ .hero-photo-wrap{order:1;min-height:0;margin:0 0 16px}
+ .hero-photo{border-radius:21px}
  .hero-photo-location{left:12px;top:12px;padding:9px 12px;font-size:10px}
  .hero-float-card{right:9px;bottom:-15px;max-width:calc(100% - 18px);padding:12px 13px}
  .hero-float-icon{width:37px;height:37px}
@@ -616,3 +616,15 @@ img{max-width:100%}
  .faq-premium .faq-item>button{min-height:65px;padding:16px;font-size:13px}
  .faq-premium .faq-item>p{padding:0 18px 18px;font-size:12px}
 }
+
+/* Uploaded clinic identity and uncropped photography. */
+.brand-logo{display:grid;place-items:center;width:60px;flex:none}
+.brand-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.footer-brand .brand-logo{padding:5px;border-radius:10px;background:#fff}
+.alameda-site .about-image{height:auto;align-self:center}
+.alameda-site .about-image:after{display:none}
+.alameda-site .hero-photo-wrap{min-height:0;align-self:center}
+.floating-whatsapp{background:transparent;border:0}
+.floating-whatsapp:hover{background:transparent}
+.floating-whatsapp img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+@media(max-width:650px){.brand-logo{width:38px}.header-content{gap:8px}.header-cta{padding:0 10px;font-size:11px;flex:none}}
