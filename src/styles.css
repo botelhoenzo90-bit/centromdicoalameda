@@ -866,8 +866,9 @@ img{max-width:100%}
 .alameda-site .hero-premium .hero-photo-wrap{width:min(100%,500px);min-height:0;margin:0 auto;order:0}
 .alameda-site .hero-premium .hero-photo{width:100%;height:auto;object-fit:contain;object-position:center}
 .alameda-site .hero-premium .hero-actions{justify-content:flex-start;margin-top:26px}
-.alameda-site .how-bottom-button-only .button{background:#fff!important;color:#0B1E5B!important;border:1px solid #DDE3F0!important;box-shadow:none!important}
-.alameda-site .how-bottom-button-only .button:hover{background:#f4f6fb!important;border-color:#bfc9dc!important}
+.alameda-site .how-bottom-button-only{background:transparent;border:0;padding:0;box-shadow:none}
+.alameda-site .how-bottom-button-only .button{background:var(--action);border-color:var(--action);color:var(--action-foreground);box-shadow:0 7px 17px color-mix(in oklab,var(--action) 16%,transparent)}
+.alameda-site .how-bottom-button-only .button:hover{background:var(--action-dark);border-color:var(--action-dark);box-shadow:0 9px 20px color-mix(in oklab,var(--action) 22%,transparent)}
 @media(max-width:650px){
  .alameda-site .hero-premium .hero-layout{grid-template-columns:1fr;gap:24px;text-align:center}
  .alameda-site .hero-premium .hero-copy{align-items:center;max-width:100%}
