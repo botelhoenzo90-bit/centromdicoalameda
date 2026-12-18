@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, BadgeCheck, Building2, CalendarDays, ChevronDown, Clock3, ClipboardCheck,
+  ArrowRight, CalendarDays, ChevronDown, Clock3, ClipboardCheck,
   FlaskConical, HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine,
-  ShieldCheck, Stethoscope, Navigation, Users
+  ShieldCheck, Stethoscope, Navigation, X, Star
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -43,20 +43,41 @@ const specialties = [
 ] as const;
 
 const exams = [
-  ["Bioimpedância", "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=760&q=85"],
-  ["Colonoscopia", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85"],
-  ["Densitometria Óssea", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85"],
-  ["Dopplerfluxometria", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85"],
-  ["Endoscopia Digestiva", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85"],
-  ["Exames laboratoriais", "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=760&q=85"],
-  ["Manometria", "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=760&q=85"],
-  ["pHmetria", "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=760&q=85"],
-  ["Raio-X Digital", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85"],
-  ["Tomografia Computadorizada", "https://images.unsplash.com/photo-1530497610245-342a8f9f4a6a?auto=format&fit=crop&w=760&q=85"],
-  ["Ultrassonografia", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85"],
-  ["Urofluxometria", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85"],
-  ["Urodinâmica", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85"]
+  ["Bioimpedância", "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=760&q=85", "Avaliação que estima a composição corporal, como proporções de massa muscular, gordura e água. A equipe orienta sobre as condições necessárias para realizar o exame."],
+  ["Colonoscopia", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85", "Exame que permite visualizar o interior do intestino grosso por meio de um aparelho flexível com câmera. O preparo deve ser seguido conforme orientação médica."],
+  ["Densitometria Óssea", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85", "Exame de imagem utilizado para avaliar a densidade mineral dos ossos e auxiliar na investigação de alterações como osteopenia e osteoporose."],
+  ["Dopplerfluxometria", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85", "Ultrassonografia com Doppler que avalia o fluxo sanguíneo nos vasos, ajudando a observar a circulação em diferentes regiões do corpo."],
+  ["Endoscopia Digestiva", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85", "Exame que utiliza uma câmera fina e flexível para observar o esôfago, o estômago e a parte inicial do intestino delgado."],
+  ["Exames laboratoriais", "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=760&q=85", "Análises de amostras biológicas, como sangue e urina, que auxiliam na prevenção, investigação e acompanhamento de diversas condições de saúde."],
+  ["Manometria", "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=760&q=85", "Exame funcional que mede a pressão e a coordenação das contrações em estruturas do sistema digestivo, conforme a região avaliada."],
+  ["pHmetria", "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=760&q=85", "Exame que monitora a acidez e a ocorrência de refluxo ao longo de um período, contribuindo para a investigação de sintomas digestivos."],
+  ["Raio-X Digital", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85", "Exame de imagem que utiliza raios X para produzir imagens de estruturas internas, apoiando a avaliação médica de diferentes regiões do corpo."],
+  ["Tomografia Computadorizada", "https://images.unsplash.com/photo-1530497610245-342a8f9f4a6a?auto=format&fit=crop&w=760&q=85", "Exame de imagem que combina raios X e processamento computadorizado para gerar imagens detalhadas em cortes de órgãos e estruturas internas."],
+  ["Ultrassonografia", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85", "Exame de imagem que utiliza ondas sonoras para observar órgãos, tecidos e estruturas internas, sem utilizar radiação ionizante."],
+  ["Urofluxometria", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85", "Exame não invasivo que mede o fluxo da urina durante a micção e pode auxiliar na avaliação do funcionamento do trato urinário."],
+  ["Urodinâmica", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85", "Conjunto de testes que avalia o funcionamento da bexiga e da uretra durante o enchimento e o esvaziamento da bexiga."]
 ] as const;
+
+function detailSpecialty(name: string) {
+  const summaries: Record<string,string> = {
+    "Cardiologia":"Especialidade dedicada à prevenção, avaliação e acompanhamento da saúde do coração e do sistema cardiovascular.",
+    "Dermatologia":"Área médica que cuida da pele, dos cabelos e das unhas, avaliando alterações, sintomas e condições dermatológicas.",
+    "Endocrinologia":"Especialidade que investiga e acompanha alterações hormonais e metabólicas, incluindo condições relacionadas à tireoide, diabetes e metabolismo.",
+    "Endocrinologia Pediátrica":"Área voltada à avaliação do crescimento, desenvolvimento e condições hormonais e metabólicas de crianças e adolescentes.",
+    "Fisioterapia":"Atuação voltada à prevenção e reabilitação de alterações do movimento, da mobilidade e da funcionalidade.",
+    "Gastroenterologia":"Especialidade que avalia o sistema digestivo, incluindo esôfago, estômago, intestinos, fígado e órgãos relacionados.",
+    "Ginecologia e Obstetrícia":"Cuidado com a saúde reprodutiva e ginecológica da mulher, além do acompanhamento relacionado à gestação.",
+    "Nefrologia":"Especialidade dedicada à prevenção, diagnóstico e acompanhamento de condições que afetam os rins.",
+    "Neurologia":"Área médica que avalia o sistema nervoso, incluindo cérebro, medula, nervos e condições que afetam suas funções.",
+    "Nutrologia":"Especialidade médica que avalia aspectos nutricionais e metabólicos e sua relação com a saúde e o bem-estar.",
+    "Oncologia":"Área dedicada à avaliação e ao acompanhamento de pessoas com suspeita ou diagnóstico de câncer, com planejamento individualizado do cuidado.",
+    "Ortopedia":"Especialidade que cuida de ossos, articulações, músculos, tendões e estruturas relacionadas ao movimento.",
+    "Otorrinolaringologia":"Área médica que avalia e trata condições relacionadas ao ouvido, nariz, garganta e estruturas associadas.",
+    "Reumatologia":"Especialidade que investiga e acompanha doenças inflamatórias e condições que afetam articulações, músculos e tecidos conjuntivos.",
+    "Urologia":"Área médica dedicada à saúde do trato urinário de homens e mulheres e ao sistema reprodutor masculino."
+  };
+  return summaries[name] ?? "Área de atendimento médico. Fale com a equipe para confirmar os profissionais, horários e informações disponíveis.";
+}
 
 const faqItems = [
   ["Quais especialidades estão disponíveis?", "O Centro Médico Alameda reúne 15 especialidades médicas. Consulte a lista nesta página e fale com nossa equipe para confirmar profissionais, horários e disponibilidade."],
@@ -68,6 +89,33 @@ const faqItems = [
 
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
+  const [countsVisible, setCountsVisible] = useState(false);
+  const [specialtyCount, setSpecialtyCount] = useState(0);
+  const [examCount, setExamCount] = useState(0);
+  const numbersRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const node = numbersRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") { setCountsVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setCountsVisible(true); observer.disconnect(); }
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!countsVisible) return;
+    let currentSpecialty = 0;
+    let currentExam = 0;
+    const timer = window.setInterval(() => {
+      currentSpecialty = Math.min(15, currentSpecialty + 1);
+      currentExam = Math.min(13, currentExam + 1);
+      setSpecialtyCount(currentSpecialty);
+      setExamCount(currentExam);
+      if (currentSpecialty === 15 && currentExam === 13) window.clearInterval(timer);
+    }, 65);
+    return () => window.clearInterval(timer);
+  }, [countsVisible]);
   const contact = (message: string) => window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   return (
     <main className="alameda-site">
@@ -95,7 +143,8 @@ function Index() {
             <a className="button button-secondary" href="#especialidades">Conheça nossos atendimentos <ArrowRight size={17}/></a>
           </div>
           <div className="hero-trust">
-            <span><ShieldCheck/> Atendimento multidisciplinar</span><span><Microscope/> Consultas e exames</span><span><MapPin/> Setor Oeste, Goiânia</span>
+            <span><ShieldCheck/> 15 especialidades para diferentes necessidades</span>
+            <span><Microscope/> Consultas e exames em um só lugar</span>
           </div>
         </div>
       </section>
@@ -104,7 +153,7 @@ function Index() {
         <div className="site-container quick-info-grid">
           <div><span className="quick-icon"><Clock3/></span><span><small>HORÁRIO DE ATENDIMENTO</small><strong>Seg–Qui: 7h às 18h • Sex: 7h às 17h</strong></span></div>
           <div><span className="quick-icon"><Phone/></span><span><small>FALE COM A CLÍNICA</small><strong>(62) 3285-7333</strong></span></div>
-          <div><span className="quick-icon"><MapPin/></span><span><small>ONDE ESTAMOS</small><strong>Setor Oeste • Goiânia – GO</strong></span></div>
+          
         </div>
       </section>
 
@@ -118,14 +167,17 @@ function Index() {
           <div className="about-feature">
             <div className="about-image">
               <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1200&q=88" alt="Ambiente de atendimento em uma clínica de saúde" loading="lazy"/>
-              <div className="image-label"><Building2/><span><strong>Centro Médico Alameda</strong><small>Policlínica em Goiânia</small></span></div>
+              
             </div>
             <div className="about-content">
               <span className="eyebrow">CUIDADO MULTIDISCIPLINAR</span>
               <h3>Mais possibilidades de cuidado em um único endereço.</h3>
               <p>O Centro Médico Alameda é uma policlínica localizada no Setor Oeste, em Goiânia. Oferece consultas em diferentes áreas médicas, além de exames clínicos, diagnósticos e laboratoriais.</p>
               <p>A proposta é facilitar o acesso aos cuidados de saúde, reunindo serviços que ajudam você a buscar orientação, prevenção, investigação e acompanhamento.</p>
-              <div className="about-numbers"><div><strong>15</strong><span>Especialidades</span></div><div><strong>13</strong><span>Tipos de exames</span></div><div><strong>1</strong><span>Endereço para cuidar de você</span></div></div>
+              <div className="about-numbers" ref={numbersRef}>
+                <div><strong>{specialtyCount}</strong><span>Especialidades médicas</span></div>
+                <div><strong>{examCount}</strong><span>Tipos de exames</span></div>
+              </div>
               <button className="button button-primary" onClick={() => contact("Olá! Gostaria de saber mais sobre o Centro Médico Alameda.")}><MessageCircle size={17}/> Fale com nossa equipe</button>
             </div>
           </div>
@@ -142,11 +194,11 @@ function Index() {
         </div>
         <div className="carousel-viewport">
           <div className="specialty-track">
-            {[...specialties,...specialties].map(([name,description,image],i)=><article className="specialty-card" key={name+i}>
+            {[...specialties,...specialties].map(([name,description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} loading="lazy"/>
-              <div className="specialty-shade"/>
-              <div className="specialty-copy"><span>ESPECIALIDADE MÉDICA</span><h3>{name}</h3><p>{description}</p></div>
-            </article>)}
+              <span className="specialty-shade"/>
+              <span className="specialty-copy"><span>ESPECIALIDADE MÉDICA</span><strong>{name}</strong><span>{description}</span><b>Ver resumo <ArrowRight size={15}/></b></span>
+            </button>)}
           </div>
         </div>
         <div className="site-container carousel-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
@@ -160,10 +212,10 @@ function Index() {
             <p>Consulte os exames oferecidos e fale com nossa equipe para receber informações sobre disponibilidade, preparo e agendamento.</p>
           </div>
           <div className="exam-grid">
-            {exams.map(([name,image],i)=><article className="exam-card" key={name}>
-              <div className="exam-image"><img src={image} alt={`Imagem ilustrativa de exame: ${name}`} loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></div>
-              <div className="exam-name"><h3>{name}</h3><ArrowRight size={17}/></div>
-            </article>)}
+            {exams.map(([name,image,description],i)=><button type="button" className="exam-card" key={name} onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Saiba mais sobre o exame ${name}`}>
+              <span className="exam-image"><img src={image} alt={`Imagem ilustrativa de exame: ${name}`} loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></span>
+              <span className="exam-name"><strong>{name}</strong><span>Ver resumo <ArrowRight size={15}/></span></span>
+            </button>)}
           </div>
           <div className="exam-note"><ClipboardCheck/><p><strong>Precisa de orientação?</strong> O preparo e as recomendações variam conforme o exame. Confirme as instruções com nossa equipe antes do atendimento.</p><button className="button button-primary" onClick={() => contact("Olá! Gostaria de informações sobre agendamento e preparo de exames.")}>Informações sobre exames</button></div>
         </div>
@@ -171,13 +223,14 @@ function Index() {
 
       <section className="section care-section">
         <div className="site-container care-layout">
-          <div className="care-copy"><span className="eyebrow eyebrow-light">PRATICIDADE NO SEU DIA A DIA</span><h2>Um lugar para dar os próximos passos no cuidado com a sua <em>saúde.</em></h2><p>Da consulta ao exame, conte com a orientação da equipe do Centro Médico Alameda para entender os serviços disponíveis e organizar seu atendimento.</p><button className="button button-white" onClick={() => contact("Olá! Gostaria de receber orientações para agendar atendimento.")}><MessageCircle size={18}/> Converse com a equipe</button></div>
+          <div className="care-copy"><span className="eyebrow eyebrow-light">PRATICIDADE NO SEU DIA A DIA</span><h2>Um lugar para dar os próximos passos no cuidado com a sua <em>saúde.</em></h2><p>Da consulta ao exame, conte com a orientação da equipe do Centro Médico Alameda para entender os serviços disponíveis e organizar seu atendimento.</p></div>
           <div className="care-points">
             <article><span><Stethoscope/></span><div><strong>Consultas médicas</strong><p>Diferentes especialidades para suas necessidades.</p></div></article>
             <article><span><ScanLine/></span><div><strong>Exames diagnósticos</strong><p>Serviços para auxiliar na investigação e acompanhamento.</p></div></article>
             <article><span><FlaskConical/></span><div><strong>Exames laboratoriais</strong><p>Mais praticidade para cuidar da sua saúde.</p></div></article>
             <article><span><HeartPulse/></span><div><strong>Acompanhamento</strong><p>Orientação para encontrar o atendimento adequado.</p></div></article>
           </div>
+          <div className="care-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de receber orientações para agendar atendimento.")}><MessageCircle size={18}/> Converse com a equipe</button></div>
         </div>
       </section>
 
@@ -188,11 +241,18 @@ function Index() {
             <h2>Conheça a experiência de outros <em>pacientes.</em></h2>
             <p>Veja as avaliações publicadas por pacientes e conheça relatos reais sobre o atendimento do Centro Médico Alameda.</p>
           </div>
-          <div className="review-panels">
-            <article className="review-panel review-panel-main"><span className="review-google">G</span><div><strong>Opiniões de quem já esteve aqui</strong><p>Consulte as avaliações públicas do Centro Médico Alameda no Google.</p><a href="https://www.google.com/search?q=Centro+M%C3%A9dico+Alameda+Goi%C3%A2nia+avalia%C3%A7%C3%B5es" target="_blank" rel="noreferrer">Ver avaliações no Google <ArrowRight size={16}/></a></div></article>
-            <article className="review-panel"><span className="review-panel-icon"><Users/></span><strong>Experiências reais</strong><p>Leia comentários publicados por pessoas que conhecem a clínica.</p></article>
-            <article className="review-panel"><span className="review-panel-icon"><BadgeCheck/></span><strong>Mais transparência</strong><p>Acesse a fonte original para conferir os relatos e as informações.</p></article>
+          <div className="testimonial-viewport">
+            <div className="testimonial-carousel">
+              {[0,1,2,0,1,2].map((item,index)=><article className="testimonial-card" key={index}>
+                <div className="testimonial-stars" aria-label="Ícones de estrelas"><Star/><Star/><Star/><Star/><Star/></div>
+                <span className="testimonial-label">AVALIAÇÕES NO GOOGLE</span>
+                <h3>{["Experiência de atendimento","Estrutura e serviços","Opiniões de pacientes"][item]}</h3>
+                <p>{["Confira os comentários publicados por pacientes e conheça seus relatos sobre o atendimento.","Veja as avaliações públicas e informações compartilhadas por quem conhece a clínica.","Acesse os relatos originais e confira as experiências diretamente na plataforma."][item]}</p>
+                <a href="https://www.google.com/search?q=Centro+M%C3%A9dico+Alameda+Goi%C3%A2nia+avalia%C3%A7%C3%B5es" target="_blank" rel="noreferrer">Ler avaliações reais <ArrowRight size={16}/></a>
+              </article>)}
+            </div>
           </div>
+          <p className="reviews-disclaimer">Os cards direcionam às avaliações públicas; os relatos e a nota atualizada são consultados diretamente no Google.</p>
         </div>
       </section>
 
@@ -233,6 +293,18 @@ function Index() {
         </div>
         <div className="site-container footer-bottom"><span>© {new Date().getFullYear()} Centro Médico Alameda. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div>
       </footer>
+      {selectedDetail && <div className="detail-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedDetail(null); }}>
+        <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+          <button type="button" className="detail-close" onClick={() => setSelectedDetail(null)} aria-label="Fechar resumo"><X size={21}/></button>
+          <span className="eyebrow">{selectedDetail.type === "especialidade" ? "ESPECIALIDADE MÉDICA" : "EXAME E DIAGNÓSTICO"}</span>
+          <h2 id="detail-title">{selectedDetail.title}</h2>
+          <p>{selectedDetail.description}</p>
+          <div className="detail-actions">
+            <button type="button" className="button button-primary" onClick={() => contact(`Olá! Gostaria de informações sobre ${selectedDetail.title} no Centro Médico Alameda.`)}><MessageCircle size={17}/> Consultar pelo WhatsApp</button>
+            <button type="button" className="button button-secondary" onClick={() => setSelectedDetail(null)}>Voltar</button>
+          </div>
+        </section>
+      </div>}
       <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Falar com o Centro Médico Alameda pelo WhatsApp"><MessageCircle size={25}/></a>
     </main>
   );
