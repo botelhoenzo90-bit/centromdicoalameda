@@ -174,26 +174,17 @@ function Index() {
         </div>
       </header>
 
-      <section className="hero hero-premium" id="inicio">
+      <section className="hero hero-premium hero-text-only" id="inicio">
         <div className="hero-shape hero-shape-one"/><div className="hero-shape hero-shape-two"/>
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
+            <span className="hero-status"><i/>{clinicOpen ? "Aberto agora" : "Seg a qui, 7h às 18h · Sex, 7h às 17h"}</span>
             <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
-            <p>O Centro Médico Alameda é uma policlínica referência no Setor Oeste, em Goiânia: consultas em 15 especialidades e exames clínicos, laboratoriais e de imagem, tudo em um só lugar.</p>
+            <p>Encontre cuidado e praticidade em um só lugar. No Centro Médico Alameda, você conta com atendimento em diferentes especialidades e uma estrutura de exames para acompanhar cada etapa da sua saúde, no Setor Oeste, em Goiânia.</p>
             <div className="hero-actions">
               <a className="button hero-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Agendar pelo WhatsApp</a>
               <a className="button hero-specialties" href="#especialidades">Ver especialidades <ArrowRight size={17}/></a>
             </div>
-            <div className="hero-stats">
-              <div><strong>15</strong><span>especialidades médicas</span></div>
-              <div><strong>13</strong><span>tipos de exames</span></div>
-              <div><strong>1</strong><span>só lugar: consulta + exame</span></div>
-            </div>
-          </div>
-          <div className="hero-photo-wrap">
-            <img className="hero-photo" src={clinicPhoto.url} alt="Fachada do Centro Médico Alameda em Goiânia" width={640} height={640} fetchPriority="high" />
-            <span className="hero-photo-location"><MapPin size={15}/> Setor Oeste · Goiânia</span>
-            <a className="hero-float-card" href={WHATSAPP} target="_blank" rel="noreferrer"><span className="hero-float-icon"><MessageCircle size={19}/></span><span><strong>Agendamento rápido</strong><small>Chame no WhatsApp</small><b>(62) 98309-8161</b></span><ArrowRight className="hero-float-arrow" size={17}/></a>
           </div>
         </div>
       </section>
@@ -288,28 +279,24 @@ function Index() {
         </div>
       </section>
 
-      <section className="section reviews-section" id="avaliacoes">
+      <section className="section reviews-section reviews-carousel-section" id="avaliacoes">
         <div className="site-container">
           <div className="section-heading centered">
-            <span className="eyebrow">AVALIAÇÕES</span>
-            <h2>Sua experiência importa para <em>nós.</em></h2>
-            <p>Cada opinião ajuda a construir um cuidado mais próximo. Conte como foi sua experiência com o Centro Médico Alameda.</p>
+            <span className="eyebrow">RELATOS ILUSTRATIVOS</span>
+            <h2>O cuidado que faz a <em>diferença.</em></h2>
+            <p>Veja exemplos de comentários sobre aspectos importantes de uma boa experiência de atendimento.</p>
           </div>
-          <div className="reviews-invitation">
-            <div className="reviews-invitation-copy">
-              <div className="review-profile-icons" aria-hidden="true"><span><UserRound/></span><span><UserRound/></span><span><UserRound/></span></div>
-              <span className="eyebrow">QUEREMOS OUVIR VOCÊ</span>
-              <h3>Um espaço para a sua voz.</h3>
-              <p>Foi atendido na clínica? Compartilhe o que marcou seu atendimento, desde o primeiro contato até a consulta ou o exame.</p>
-              <button className="button button-primary" onClick={() => contact("Olá! Fui atendido no Centro Médico Alameda e gostaria de compartilhar minha avaliação.")}><MessageCircle size={18}/> Compartilhar minha experiência</button>
-            </div>
-            <div className="review-feedback-card">
-              <Quote aria-hidden="true" className="review-quote"/>
-              <h3>O que faz diferença para você?</h3>
-              <p>Sua opinião pode abordar:</p>
-              <ul><li><MessageCircle size={18}/> Clareza nas orientações</li><li><CalendarDays size={18}/> Facilidade para agendar</li><li><HeartPulse size={18}/> Atenção durante o atendimento</li></ul>
-              <span className="review-feedback-note">Um relato seu. Uma oportunidade de cuidar melhor.</span>
-            </div>
+          <p className="reviews-demo-notice">Exemplos fictícios criados para demonstrar o formato dos depoimentos. Não são avaliações reais de pacientes.</p>
+        </div>
+        <div className="testimonial-viewport" aria-label="Carrossel de relatos ilustrativos">
+          <div className="testimonial-carousel">
+            {[1,2].map((copy)=><div className="testimonial-set" key={copy}>
+              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Fui bem orientada desde o primeiro contato. Ter as informações com clareza ajuda muito a organizar a consulta.”</p><div className="testimonial-person"><span>MS</span><div><strong>Mariana S.</strong><small>Relato fictício</small></div></div></article>
+              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Gostei da praticidade de encontrar diferentes atendimentos no mesmo endereço. Facilita bastante a rotina.”</p><div className="testimonial-person"><span>RC</span><div><strong>Roberto C.</strong><small>Relato fictício</small></div></div></article>
+              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“O atendimento pelo WhatsApp foi objetivo e me ajudou a entender como funcionava o agendamento.”</p><div className="testimonial-person"><span>AF</span><div><strong>Ana F.</strong><small>Relato fictício</small></div></div></article>
+              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Achei importante receber as orientações sobre o exame antes do dia marcado. Isso traz mais tranquilidade.”</p><div className="testimonial-person"><span>JL</span><div><strong>João L.</strong><small>Relato fictício</small></div></div></article>
+              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Uma clínica com várias opções de atendimento torna mais simples buscar o cuidado de que a gente precisa.”</p><div className="testimonial-person"><span>CP</span><div><strong>Carla P.</strong><small>Relato fictício</small></div></div></article>
+            </div>)}
           </div>
         </div>
       </section>
