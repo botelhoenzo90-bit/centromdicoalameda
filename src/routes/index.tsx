@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  Activity, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, ClipboardCheck,
+  ArrowRight, CalendarDays, ChevronDown, Clock3, ClipboardCheck,
   FlaskConical, HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine,
-  ShieldCheck, Stethoscope, Users, Building2, BadgeCheck, Navigation
+  ShieldCheck, Stethoscope, Navigation
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -68,6 +68,19 @@ const faqItems = [
 
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  useEffect(() => {
+    if (!numbersVisible) return;
+    let specialty = 0;
+    let exam = 0;
+    const timer = window.setInterval(() => {
+      specialty = Math.min(15, specialty + 1);
+      exam = Math.min(13, exam + 1);
+      setSpecialtyCount(specialty);
+      setExamCount(exam);
+      if (specialty === 15 && exam === 13) window.clearInterval(timer);
+    }, 95);
+    return () => window.clearInterval(timer);
+  }, [numbersVisible]);
   const contact = (message: string) => window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   return (
     <main className="alameda-site">
