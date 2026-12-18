@@ -235,9 +235,9 @@ function Index() {
         </div>
         <div className="carousel-viewport">
           <div className="specialty-track">
-            {[...specialties,...specialties].map(([name,summary,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
+            {[...specialties,...specialties].map(([name,,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1254} height={1254} loading="lazy"/>
-              <div className="specialty-copy"><h3>{name}</h3><p>{summary}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
         </div>
@@ -256,7 +256,7 @@ function Index() {
           <div className="specialty-track exam-track">
             {[...exams,...exams].map(([name,image,description],i)=><article className="specialty-card exam-carousel-card" key={name+i} aria-hidden={i>=exams.length} inert={i>=exams.length}>
               <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1254} height={1254} loading="lazy"/>
-              <div className="specialty-copy"><h3>{name}</h3><p>{description}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:`${description} A indicação e a interpretação dos resultados devem considerar o histórico de saúde e a avaliação do profissional responsável. Antes de agendar, confirme com a equipe se há preparo específico e quais documentos levar.`,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:`${description} A indicação e a interpretação dos resultados devem considerar o histórico de saúde e a avaliação do profissional responsável. Antes de agendar, confirme com a equipe se há preparo específico e quais documentos levar.`,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
         </div>
