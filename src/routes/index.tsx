@@ -41,6 +41,23 @@ const procedureSlides = [
   { title: "Atendimento multiprofissional", image: "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85" },
   { title: "Coleta e análises clínicas", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85" }
 ];
+const specialtySlides = [
+  { title: "Cardiologia", image: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=85" },
+  { title: "Dermatologia", image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85" },
+  { title: "Endocrinologia", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
+  { title: "Endocrinologia Pediátrica", image: "https://images.unsplash.com/photo-1632053002928-191b2a7c4f4f?auto=format&fit=crop&w=900&q=85" },
+  { title: "Fisioterapia", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85" },
+  { title: "Gastroenterologia", image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85" },
+  { title: "Ginecologia e Obstetrícia", image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85" },
+  { title: "Nefrologia", image: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=900&q=85" },
+  { title: "Neurologia", image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=85" },
+  { title: "Nutrologia", image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85" },
+  { title: "Oncologia", image: "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85" },
+  { title: "Ortopedia", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" },
+  { title: "Otorrinolaringologia", image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=85" },
+  { title: "Reumatologia", image: "https://images.unsplash.com/photo-1576091160501-bbe57469278b?auto=format&fit=crop&w=900&q=85" },
+  { title: "Urologia", image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=85" }
+];
 const examImages = [
   "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85",
   "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=900&q=85",
@@ -63,13 +80,6 @@ function Index() {
   const contact = (message: string) => window.open(`${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   return (
     <main className="alameda-site">
-      <div className="alameda-topbar">
-        <div className="alameda-container topbar-inner">
-          <span><Clock3 size={14}/> Seg–Qui: 7h às 18h <i/> Sex: 7h às 17h</span>
-          <div><a href={PHONE}><Phone size={14}/> (62) 3285-7333</a><a href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={14}/> WhatsApp</a></div>
-        </div>
-      </div>
-
       <header className="alameda-header">
         <div className="alameda-container header-inner">
           <a className="alameda-brand" href="#inicio" aria-label="Centro Médico Alameda">
@@ -95,12 +105,6 @@ function Index() {
             </div>
             <div className="hero-points"><span><Check/> Diversas especialidades</span><span><Check/> Consultas e exames</span><span><Check/> Localização central</span></div>
           </div>
-          <div className="clinic-photo-placeholder" aria-label="Espaço reservado para fotografia da clínica">
-            <div className="placeholder-icon"><Building2 size={36}/></div>
-            <strong>FOTO DA CLÍNICA</strong>
-            <span>Espaço reservado para inserir uma imagem real do Centro Médico Alameda</span>
-            <div className="placeholder-corner">CENTRO MÉDICO ALAMEDA</div>
-          </div>
         </div>
       </section>
 
@@ -108,10 +112,9 @@ function Index() {
 
       <section className="alameda-section about-section" id="sobre">
         <div className="alameda-container about-grid">
-          <div className="about-photo-placeholder">
-            <div className="placeholder-icon"><Users size={34}/></div>
-            <strong>IMAGEM DA EQUIPE</strong>
-            <span>Espaço reservado para foto da equipe ou das instalações</span>
+          <div className="about-photo-placeholder about-photo-real">
+            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1100&q=88" alt="Ambiente de atendimento em saúde" loading="lazy"/>
+            <span className="about-image-caption">Cuidado, atenção e acolhimento em cada etapa.</span>
           </div>
           <div className="about-copy">
             <span className="alameda-kicker">CENTRO MÉDICO ALAMEDA</span>
@@ -124,28 +127,39 @@ function Index() {
         </div>
       </section>
 
-      <section className="alameda-section specialties-section" id="especialidades">
+      <section className="alameda-section clinic-story-section">
+        <div className="alameda-container clinic-story-layout">
+          <div className="clinic-story-copy">
+            <span className="alameda-kicker">SAÚDE MAIS PERTO DE VOCÊ</span>
+            <h2>Um centro médico pensado para tornar o cuidado mais <em>completo.</em></h2>
+            <p>No Centro Médico Alameda, você encontra diferentes especialidades e serviços de diagnóstico em um único endereço. Essa integração ajuda a organizar sua jornada de saúde com mais praticidade.</p>
+            <p>Seja para uma consulta, um exame de rotina ou uma avaliação especializada, nossa equipe está pronta para orientar você sobre os atendimentos disponíveis.</p>
+            <button className="alameda-btn" onClick={() => contact("Olá! Gostaria de conhecer melhor o Centro Médico Alameda e os atendimentos disponíveis.")}><MessageCircle size={17}/> Converse com a equipe</button>
+          </div>
+          <div className="clinic-story-visual">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=88" alt="Profissionais de saúde em ambiente clínico" loading="lazy"/>
+            <div className="clinic-story-note"><HeartPulse/><span><strong>Cuidado em cada etapa</strong><small>Consultas • Exames • Acompanhamento</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="alameda-section specialties-section specialty-showcase" id="especialidades">
         <div className="alameda-container">
           <div className="alameda-section-heading">
             <span className="alameda-kicker">CUIDADO MULTIDISCIPLINAR</span>
             <h2>Especialidades médicas para diferentes <em>necessidades.</em></h2>
-            <p>Encontre atendimento em diversas áreas da saúde, com praticidade e cuidado em um só lugar.</p>
-          </div>
-          <div className="specialty-grid">{specialties.map((item, i) => <article className="specialty-card" key={item}><span className="specialty-icon"><Stethoscope size={21}/></span><div><small>ESPECIALIDADE {String(i+1).padStart(2,"0")}</small><h3>{item}</h3></div><ArrowRight size={17} className="specialty-arrow"/></article>)}</div>
-          <div className="section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações sobre agendamento de consulta e especialidades disponíveis.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
-        </div>
-      </section>
-
-      <section className="alameda-section procedure-section" id="procedimentos">
-        <div className="alameda-container">
-          <div className="alameda-section-heading">
-            <span className="alameda-kicker">ESTRUTURA E ATENDIMENTO</span>
-            <h2>Conheça nossos <em>procedimentos.</em></h2>
-            <p>Um espaço reservado para apresentar, em imagens, os procedimentos e ambientes de atendimento da clínica.</p>
+            <p>Uma visão integrada da saúde, com diferentes áreas médicas para acompanhar você em cada fase da vida.</p>
           </div>
         </div>
-        <div className="alameda-carousel-window"><div className="alameda-carousel-track">{[...procedureSlides,...procedureSlides].map((item,i)=><article className="alameda-image-card" key={item.title+i}><img className="procedure-card-image" src={item.image} alt={item.title} loading="lazy"/><div className="image-card-copy"><small>ATENDIMENTO ALAMEDA</small><h3>{item.title}</h3></div></article>)}</div></div>
-        <div className="alameda-container section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de saber mais sobre os procedimentos realizados no Centro Médico Alameda.")}><MessageCircle size={17}/> Saiba mais pelo WhatsApp</button></div>
+        <div className="alameda-carousel-window specialty-carousel">
+          <div className="alameda-carousel-track specialty-track">
+            {[...specialtySlides,...specialtySlides].map((item,i)=><article className="specialty-image-card" key={item.title+i}>
+              <img src={item.image} alt={item.title} loading="lazy"/>
+              <div className="specialty-image-overlay"><small>CENTRO MÉDICO ALAMEDA</small><h3>{item.title}</h3><span>Conheça esta especialidade</span></div>
+            </article>)}
+          </div>
+        </div>
+        <div className="alameda-container section-center"><button className="alameda-btn" onClick={() => contact("Olá! Gostaria de informações sobre as especialidades e disponibilidade de consultas no Centro Médico Alameda.")}><CalendarDays size={17}/> Consulte as especialidades</button></div>
       </section>
 
       <section className="alameda-section exams-section" id="exames">
@@ -170,7 +184,7 @@ function Index() {
           </div>
         </div>
         <div className="alameda-carousel-window reviews-window"><div className="alameda-carousel-track reviews-track">
-          {[...reviewSlots,...reviewSlots].map((item,i)=><article className="review-placeholder-card" key={item+i}><div className="review-placeholder-stars" aria-label="Espaço para nota da avaliação">★★★★★</div><span className="review-quote-mark">“</span><p>Espaço reservado para inserir uma avaliação real publicada por um paciente.</p><div className="review-placeholder-author"><span className="review-avatar"><Users size={18}/></span><div><strong>{item}</strong><small>Inserir nome ou identificação autorizada</small></div></div></article>)}
+          {[...reviewSlots,...reviewSlots].map((item,i)=><article className="review-placeholder-card" key={item+i}><div className="review-card-top"><span className="review-google-mark">G</span><span className="review-source-label">AVALIAÇÃO DE PACIENTE</span><span className="review-quote-mark">“</span></div><p>Este espaço será preenchido com uma avaliação real de quem já foi atendido no Centro Médico Alameda.</p><div className="review-placeholder-author"><span className="review-avatar"><Users size={18}/></span><div><strong>Depoimento verificado</strong><small>Inserir avaliação autorizada do paciente</small></div><span className="review-card-check"><Check size={15}/></span></div></article>)}
         </div></div>
         <div className="alameda-container section-center"><a className="alameda-btn outline" href="https://www.google.com/search?q=Centro+M%C3%A9dico+Alameda+Goi%C3%A2nia+avalia%C3%A7%C3%B5es" target="_blank" rel="noreferrer">Consultar avaliações no Google <ArrowRight size={17}/></a></div>
       </section>

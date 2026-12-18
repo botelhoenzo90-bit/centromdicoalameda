@@ -1101,3 +1101,90 @@ body,.jt-site{background:#fffdf9;color:#25384a}
  .care-section{background:linear-gradient(145deg,#344c55,#087782)}
  .alameda-map{border-radius:20px}
 }
+
+
+/* ===== Ajustes solicitados: composição central, cinza e botões verdes ===== */
+.alameda-topbar{display:none!important}
+.alameda-site{--a-green:#258653;--a-green-dark:#176b40;--a-green-soft:#e8f2ec;--a-gray:#596168}
+.alameda-header{background:#f3f4f5}
+.alameda-btn{background:#258653!important;border-color:#258653!important;color:#fff!important;box-shadow:0 8px 20px rgba(37,134,83,.19)!important}
+.alameda-btn:hover{background:#176b40!important;border-color:#176b40!important;box-shadow:0 11px 24px rgba(23,107,64,.23)!important}
+.alameda-btn.outline{background:transparent!important;color:#258653!important;border-color:#9abca7!important;box-shadow:none!important}
+.alameda-btn.outline:hover{background:#e8f2ec!important}
+.alameda-btn.light{background:#fff!important;color:#258653!important;border-color:#fff!important}
+.alameda-hero{padding:72px 0 68px;background:linear-gradient(145deg,#eceeef 0%,#f7f8f8 58%,#e5e8e9 100%)}
+.hero-layout{display:flex;justify-content:center;text-align:center}
+.hero-content{width:min(100%,900px);display:flex;flex-direction:column;align-items:center}
+.hero-content h1,.hero-content>p{margin-left:auto;margin-right:auto}
+.hero-content h1{max-width:850px}
+.hero-content>p{max-width:720px}
+.hero-buttons,.hero-points{justify-content:center}
+.hero-points svg{color:#258653}
+.alameda-ribbon{background:#555d64}
+.alameda-section{padding:72px 0}
+.alameda-section-heading{margin-bottom:30px}
+.alameda-section-heading h2 em,.about-copy h2 em,.clinic-story-copy h2 em,.location-copy h2 em{color:#258653}
+.about-grid{grid-template-columns:1fr;max-width:900px;text-align:center;gap:28px}
+.about-photo-real{height:280px;min-height:280px;padding:0;overflow:hidden;border:0;border-radius:26px;background:#dfe3e5;position:relative;box-shadow:0 14px 34px rgba(38,45,50,.12)}
+.about-photo-real:before{display:none}
+.about-photo-real img{width:100%;height:100%;object-fit:cover;display:block}
+.about-image-caption{position:absolute;left:18px;right:18px;bottom:16px;padding:12px 18px;border-radius:14px;background:rgba(42,49,54,.78);color:#fff;font-size:13px;font-weight:700}
+.about-copy{max-width:780px;margin:0 auto}
+.about-stats{justify-content:center}
+.clinic-story-section{background:#e9ecee}
+.clinic-story-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.clinic-story-copy{text-align:left}
+.clinic-story-copy h2{font-size:clamp(32px,4vw,44px);line-height:1.14;letter-spacing:-1.3px;color:#363d43;margin:15px 0}
+.clinic-story-copy p{color:#687078;font-size:14px;line-height:1.85}
+.clinic-story-visual{height:390px;position:relative;border-radius:26px;overflow:hidden;box-shadow:0 15px 35px rgba(37,45,51,.14)}
+.clinic-story-visual>img{width:100%;height:100%;object-fit:cover;display:block}
+.clinic-story-note{position:absolute;left:18px;right:18px;bottom:18px;padding:15px 18px;border-radius:17px;background:rgba(255,255,255,.95);display:flex;align-items:center;gap:12px;color:#258653;box-shadow:0 8px 24px rgba(20,30,35,.12)}
+.clinic-story-note>svg{width:27px;height:27px;flex:none}
+.clinic-story-note strong,.clinic-story-note small{display:block}
+.clinic-story-note strong{font-size:14px;color:#424a50}
+.clinic-story-note small{margin-top:4px;color:#778087;font-size:11px}
+.specialties-section{background:#f0f2f3}
+.specialty-showcase{padding-top:76px;padding-bottom:78px}
+.specialty-carousel{padding:5px 0 22px}
+.specialty-track{gap:18px}
+.specialty-image-card{width:285px;height:330px;flex:none;position:relative;overflow:hidden;border-radius:23px;background:#d8dddf;box-shadow:0 12px 30px rgba(34,43,49,.13)}
+.specialty-image-card img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.78) contrast(1.02);transition:transform .4s}
+.specialty-image-card:hover img{transform:scale(1.05)}
+.specialty-image-card:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent,rgba(27,34,39,.86))}
+.specialty-image-overlay{position:absolute;z-index:1;left:20px;right:20px;bottom:20px;color:#fff}
+.specialty-image-overlay small{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#d8e5df}
+.specialty-image-overlay h3{margin:8px 0;font-size:20px;line-height:1.25}
+.specialty-image-overlay span{font-size:11px;color:#e2e7e4}
+.alameda-carousel-track{animation-timing-function:linear}
+.alameda-carousel-window:hover .alameda-carousel-track{animation-play-state:running}
+.reviews-section{background:#f0f2f3}
+.review-placeholder-card{width:330px;min-height:225px;padding:23px;border-radius:23px;background:linear-gradient(145deg,#fff,#f7f8f8);border:1px solid #dfe3e5;box-shadow:0 12px 28px rgba(35,43,48,.08)}
+.review-card-top{display:flex;align-items:center;gap:10px}
+.review-google-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f2;color:#4285f4;font-size:19px;font-weight:800}
+.review-source-label{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#737c83}
+.review-quote-mark{margin-left:auto;margin-top:0;font-size:38px;color:#258653}
+.review-placeholder-card>p{min-height:72px;margin:16px 0;color:#5f686f;font-size:13px;line-height:1.7}
+.review-placeholder-author{padding-top:14px}
+.review-avatar{background:#e7efea;color:#258653}
+.review-placeholder-author strong{font-size:12px}
+.review-placeholder-author small{font-size:10px}
+.review-card-check{margin-left:auto;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#e6f2eb;color:#258653}
+.alameda-final{background:#555d64}
+.alameda-floating-wa{background:#258653!important}
+.alameda-floating-wa:hover{background:#176b40!important}
+.location-detail>svg,.location-detail small{color:#258653}
+@media(max-width:760px){
+ .alameda-hero{padding:52px 0 46px}
+ .hero-layout{display:flex}
+ .hero-content h1{font-size:clamp(37px,9vw,48px);letter-spacing:-1.5px}
+ .hero-buttons{width:100%;flex-direction:column;align-items:stretch}
+ .hero-buttons .alameda-btn{width:100%}
+ .alameda-section{padding:55px 0}
+ .about-photo-real{height:230px;min-height:230px}
+ .clinic-story-layout{grid-template-columns:1fr;gap:25px}
+ .clinic-story-copy{text-align:center}
+ .clinic-story-copy h2{font-size:32px}
+ .clinic-story-visual{height:270px}
+ .specialty-image-card{width:245px;height:295px}
+ .review-placeholder-card{width:285px}
+}
