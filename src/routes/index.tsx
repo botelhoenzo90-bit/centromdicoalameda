@@ -178,7 +178,6 @@ function Index() {
         <div className="hero-shape hero-shape-one"/><div className="hero-shape hero-shape-two"/>
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
-            <span className="hero-status"><i/>{clinicOpen ? "Aberto agora" : "Seg a qui, 7h às 18h · Sex, 7h às 17h"}</span>
             <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
             <p>Encontre cuidado e praticidade em um só lugar. No Centro Médico Alameda, você conta com atendimento em diferentes especialidades e uma estrutura de exames para acompanhar cada etapa da sua saúde, no Setor Oeste, em Goiânia.</p>
             <div className="hero-actions">
