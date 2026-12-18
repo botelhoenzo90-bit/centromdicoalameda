@@ -834,3 +834,26 @@ img{max-width:100%}
  .alameda-site .header-cta{font-size:12px;padding:0 10px;gap:6px}
  .alameda-site .hero-copy>p,.alameda-site .section-heading>p,.alameda-site .about-content>p,.alameda-site .care-copy>p,.alameda-site .closing-inner>p{font-size:16px}
 }
+
+
+/* Carrosseis sempre em movimento: sem controles, pausas no hover ou foco e com ritmo mais ágil. */
+.alameda-site .specialties-section .specialty-track{animation-duration:32s!important;animation-play-state:running!important}
+.alameda-site .exams-section .exam-track{animation-duration:27s!important;animation-play-state:running!important}
+.alameda-site .specialties-section .specialty-track:hover,
+.alameda-site .specialties-section .specialty-track:focus,
+.alameda-site .specialties-section .specialty-track:focus-within,
+.alameda-site .exams-section .exam-track:hover,
+.alameda-site .exams-section .exam-track:focus,
+.alameda-site .exams-section .exam-track:focus-within{animation-play-state:running!important}
+.alameda-site .carousel-viewport{overflow:hidden!important}
+.alameda-site .carousel-controls,.alameda-site .carousel-toggle{display:none!important}
+
+/* A seção foi convertida em informações institucionais, sem avaliações ou notas inventadas. */
+.reviews-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1080px;margin:32px auto 0}
+.review-benefit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:28px 24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(11,30,91,.06);text-align:center}
+.review-benefit>span{display:grid;place-items:center;width:52px;height:52px;margin-bottom:15px;border-radius:16px;background:var(--primary-soft);color:var(--primary)}
+.review-benefit>span svg{width:25px;height:25px}
+.review-benefit h3{margin:0 0 9px;color:var(--primary);font:800 17px/1.35 'Sora',sans-serif}
+.review-benefit p{max-width:290px;margin:0;color:var(--muted);font:400 14px/1.7 'Public Sans',sans-serif}
+.how-bottom-button-only{display:flex;justify-content:center;align-items:center}
+@media(max-width:760px){.reviews-benefits{grid-template-columns:1fr;gap:13px}.review-benefit{min-height:180px;padding:23px 20px}}

@@ -122,15 +122,6 @@ const faqItems = [
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
-  const [specialtiesPlaying, setSpecialtiesPlaying] = useState(false);
-  const [examsPlaying, setExamsPlaying] = useState(false);
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => { setSpecialtiesPlaying(!preference.matches); setExamsPlaying(!preference.matches); };
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
   const [countsVisible, setCountsVisible] = useState(false);
   const [specialtyCount, setSpecialtyCount] = useState(0);
   const [examCount, setExamCount] = useState(0);
@@ -231,9 +222,8 @@ function Index() {
             <p>Conheça as áreas de atendimento do Centro Médico Alameda. Nossa equipe pode orientar você sobre profissionais e horários disponíveis.</p>
           </div>
         </div>
-        <div className="site-container carousel-controls"><button type="button" className="carousel-toggle" onClick={() => setSpecialtiesPlaying(value => !value)}>{specialtiesPlaying ? "Pausar carrossel de especialidades" : "Continuar carrossel de especialidades"}</button></div>
-        <div className={`carousel-viewport${specialtiesPlaying ? "" : " is-paused"}`}>
-          <div className="specialty-track" style={{animationPlayState:specialtiesPlaying ? "running" : "paused"}}>
+        <div className="carousel-viewport">
+          <div className="specialty-track">
             {[...specialties,...specialties].map(([name,,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1254} height={1254} loading="lazy"/>
               <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
@@ -251,9 +241,8 @@ function Index() {
             <p>Consulte os exames oferecidos e fale com nossa equipe para receber informações sobre disponibilidade, preparo e agendamento.</p>
           </div>
         </div>
-        <div className="site-container carousel-controls"><button type="button" className="carousel-toggle" onClick={() => setExamsPlaying(value => !value)}>{examsPlaying ? "Pausar carrossel de exames" : "Continuar carrossel de exames"}</button></div>
-        <div className={`carousel-viewport${examsPlaying ? "" : " is-paused"}`}>
-          <div className="specialty-track exam-track" style={{animationPlayState:examsPlaying ? "running" : "paused"}}>
+        <div className="carousel-viewport">
+          <div className="specialty-track exam-track">
             {[...exams,...exams].map(([name,image,description],i)=><article className="specialty-card exam-carousel-card" key={name+i} aria-hidden={i>=exams.length} inert={i>=exams.length}>
               <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1254} height={1254} loading="lazy"/>
               <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
@@ -282,21 +271,14 @@ function Index() {
       <section className="section reviews-section reviews-carousel-section" id="avaliacoes">
         <div className="site-container">
           <div className="section-heading centered">
-            <span className="eyebrow">RELATOS ILUSTRATIVOS</span>
+            <span className="eyebrow">NOSSO COMPROMISSO</span>
             <h2>O cuidado que faz a <em>diferença.</em></h2>
-            <p>Veja exemplos de comentários sobre aspectos importantes de uma boa experiência de atendimento.</p>
+            <p>Uma experiência de atendimento organizada, com diferentes serviços de saúde em um só lugar.</p>
           </div>
-          <p className="reviews-demo-notice">Exemplos fictícios criados para demonstrar o formato dos depoimentos. Não são avaliações reais de pacientes.</p>
-        </div>
-        <div className="testimonial-viewport" aria-label="Carrossel de relatos ilustrativos">
-          <div className="testimonial-carousel">
-            {[1,2].map((copy)=><div className="testimonial-set" key={copy}>
-              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Fui bem orientada desde o primeiro contato. Ter as informações com clareza ajuda muito a organizar a consulta.”</p><div className="testimonial-person"><span>MS</span><div><strong>Mariana S.</strong><small>Relato fictício</small></div></div></article>
-              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Gostei da praticidade de encontrar diferentes atendimentos no mesmo endereço. Facilita bastante a rotina.”</p><div className="testimonial-person"><span>RC</span><div><strong>Roberto C.</strong><small>Relato fictício</small></div></div></article>
-              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“O atendimento pelo WhatsApp foi objetivo e me ajudou a entender como funcionava o agendamento.”</p><div className="testimonial-person"><span>AF</span><div><strong>Ana F.</strong><small>Relato fictício</small></div></div></article>
-              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Achei importante receber as orientações sobre o exame antes do dia marcado. Isso traz mais tranquilidade.”</p><div className="testimonial-person"><span>JL</span><div><strong>João L.</strong><small>Relato fictício</small></div></div></article>
-              <article className="testimonial-card"><div className="testimonial-stars" aria-label="Cinco estrelas ilustrativas">★★★★★</div><p>“Uma clínica com várias opções de atendimento torna mais simples buscar o cuidado de que a gente precisa.”</p><div className="testimonial-person"><span>CP</span><div><strong>Carla P.</strong><small>Relato fictício</small></div></div></article>
-            </div>)}
+          <div className="reviews-benefits">
+            <article className="review-benefit"><span><Stethoscope/></span><h3>Atendimento multidisciplinar</h3><p>Diferentes especialidades para apoiar você em cada etapa do cuidado.</p></article>
+            <article className="review-benefit"><span><ClipboardCheck/></span><h3>Orientação para seus exames</h3><p>Informações sobre preparo, disponibilidade e agendamento com nossa equipe.</p></article>
+            <article className="review-benefit"><span><MessageCircle/></span><h3>Contato facilitado</h3><p>Fale com a clínica pelo WhatsApp para tirar dúvidas e organizar seu atendimento.</p></article>
           </div>
         </div>
       </section>
@@ -339,8 +321,7 @@ function Index() {
             <article className="how-step"><span className="how-number">03</span><span className="how-icon"><CalendarDays/></span><h3>Organize seu agendamento</h3><p>Confirme os detalhes do atendimento e as recomendações recebidas antes de comparecer à clínica.</p></article>
             <article className="how-step"><span className="how-number">04</span><span className="how-icon"><HeartPulse/></span><h3>Realize seu atendimento</h3><p>Compareça no dia e horário combinados. Em caso de dúvidas, entre em contato com a equipe.</p></article>
           </div>
-          <div className="how-bottom">
-            <p><strong>Não sabe por onde começar?</strong> Nossa equipe pode ajudar você a identificar o canal de atendimento e as informações necessárias.</p>
+          <div className="how-bottom how-bottom-button-only">
             <button className="button button-primary" onClick={() => contact("Olá! Gostaria de ajuda para entender como funciona o atendimento no Centro Médico Alameda.")}><MessageCircle size={17}/> Quero orientação</button>
           </div>
         </div>
