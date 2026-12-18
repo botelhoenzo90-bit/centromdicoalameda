@@ -768,3 +768,29 @@ img{max-width:100%}
  .specialties-section .specialty-copy strong,.exams-section .specialty-copy strong{font-size:16px}
  .specialties-section .specialty-copy p,.exams-section .specialty-copy p{font-size:11px}
 }
+
+
+/* Restaurar o visual horizontal e equilibrado dos cards de informações da primeira faixa. */
+.quick-info-premium .quick-info-grid{grid-template-columns:1.35fr 1.15fr .8fr .9fr;align-items:stretch;gap:0}
+.quick-info-premium .quick-info-grid>div,
+.quick-info-premium .quick-info-grid>div:first-child,
+.quick-info-premium .quick-info-grid>div:nth-child(3),
+.quick-info-premium .quick-info-grid>div:last-child{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:0 15px;border-right:1px solid rgba(255,255,255,.2);border-bottom:0;text-align:left}
+.quick-info-premium .quick-info-grid>div:first-child{padding-left:0}
+.quick-info-premium .quick-info-grid>div:last-child{padding-right:0;border-right:0}
+.quick-info-premium .quick-info-grid>div>span:last-child{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;text-align:left}
+.quick-info-premium .quick-info-grid small{margin-bottom:5px;text-align:left}
+.quick-info-premium .quick-info-grid strong{max-width:none;text-align:left;line-height:1.5}
+@media(max-width:900px){
+ .quick-info-premium .quick-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ .quick-info-premium .quick-info-grid>div,.quick-info-premium .quick-info-grid>div:first-child,.quick-info-premium .quick-info-grid>div:nth-child(3),.quick-info-premium .quick-info-grid>div:last-child{padding:0 14px;border-right:0}
+ .quick-info-premium .quick-info-grid>div:nth-child(odd){padding-left:0}
+ .quick-info-premium .quick-info-grid>div>span:last-child{align-items:flex-start;text-align:left}
+}
+@media(max-width:650px){
+ .quick-info-premium .quick-info-grid{grid-template-columns:1fr;gap:0;padding:8px 0}
+ .quick-info-premium .quick-info-grid>div,.quick-info-premium .quick-info-grid>div:first-child,.quick-info-premium .quick-info-grid>div:nth-child(3),.quick-info-premium .quick-info-grid>div:last-child{justify-content:flex-start;padding:13px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
+ .quick-info-premium .quick-info-grid>div:last-child{border-bottom:0}
+ .quick-info-premium .quick-info-grid>div>span:last-child{align-items:flex-start;text-align:left}
+ .quick-info-premium .quick-info-grid small,.quick-info-premium .quick-info-grid strong{text-align:left}
+}
