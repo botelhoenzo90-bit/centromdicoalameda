@@ -8,7 +8,7 @@ button,a{font:inherit}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer}
 img{max-width:100%}
-.alameda-site{--green:#278653;--green-dark:#1c6f43;--green-pale:#eaf3ed;--ink:#3c454b;--muted:#727d83;--line:#e0e5e7;--surface:#f3f5f6;--white:#fff;overflow:hidden;background:#fff;color:var(--ink)}
+.alameda-site{--primary:oklch(0.266904 0.111968 265.622744);--primary-soft:oklch(0.95 0.015 266);--primary-light:oklch(0.85 0.05 266);--action:oklch(0.552063 0.118369 155.345429);--action-dark:oklch(0.481379 0.10542 155.261744);--action-foreground:oklch(1 0 0);--green:var(--primary);--green-dark:var(--primary);--green-pale:var(--primary-soft);--ink:#3c454b;--muted:#727d83;--line:#e0e5e7;--surface:#f3f5f6;--white:#fff;overflow:hidden;background:#fff;color:var(--ink)}
 .site-container{width:min(1160px,calc(100% - 56px));margin:0 auto}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(210,218,220,.8)}
 .header-content{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -24,8 +24,8 @@ img{max-width:100%}
 .main-nav a:hover{color:var(--green)}
 .button{min-height:48px;padding:0 21px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:10px;font-size:13px;font-weight:700;line-height:1.2;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 .button:hover{transform:translateY(-2px)}
-.button-primary{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 7px 17px rgba(39,134,83,.16)}
-.button-primary:hover{background:var(--green-dark);border-color:var(--green-dark);box-shadow:0 9px 20px rgba(39,134,83,.22)}
+.button-primary{background:var(--action);border-color:var(--action);color:var(--action-foreground);box-shadow:0 7px 17px color-mix(in oklab,var(--action) 16%,transparent)}
+.button-primary:hover{background:var(--action-dark);border-color:var(--action-dark);box-shadow:0 9px 20px color-mix(in oklab,var(--action) 22%,transparent)}
 .button-secondary{background:#fff;border-color:#d8e0dc;color:#53615a}
 .button-secondary:hover{background:#f3f7f4;border-color:#b7cbbd}
 .header-cta{min-height:43px;padding:0 16px;font-size:12px;white-space:nowrap}
@@ -629,10 +629,59 @@ img{max-width:100%}
 .floating-whatsapp img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 @media(max-width:650px){.brand-logo{width:38px}.header-content{gap:8px}.header-cta{padding:0 10px;font-size:11px;flex:none}}
 
-/* Specialty photos retain the complete uploaded portrait. */
-.specialties-section .specialty-card{height:auto;display:flex;flex-direction:column;background:var(--green)}
-.specialties-section .specialty-card>img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;z-index:auto;transform:none}
-.specialties-section .specialty-copy{position:static;display:flex;flex:1;justify-content:center;min-height:205px;padding:20px 16px}
-.specialties-section .carousel-action{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.specialties-section .carousel-viewport.is-paused{overflow-x:auto}
-.specialties-section .specialty-track:focus-within{animation-play-state:paused!important}
+/* Compact portrait carousels preserve the entire uploaded image. */
+.specialties-section .specialty-card,.exams-section .specialty-card{width:300px;height:360px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--primary-soft);color:var(--primary);box-shadow:0 10px 24px color-mix(in oklab,var(--primary) 9%,transparent)}
+.specialties-section .specialty-card>img,.exams-section .specialty-card>img{position:static;width:100%;height:268px;flex:none;object-fit:contain;z-index:auto;transform:none}
+.specialties-section .specialty-copy,.exams-section .specialty-copy{position:static;display:flex;flex:1;justify-content:center;min-height:0;padding:10px 14px;gap:6px;background:var(--white);color:var(--primary)}
+.specialties-section .specialty-copy strong,.exams-section .specialty-copy strong{margin:0;font-size:17px;line-height:1.25}
+.specialties-section .specialty-copy>b,.exams-section .specialty-copy>b{margin:0;color:var(--primary);font-size:12px}
+.specialties-section .carousel-action,.exams-section .carousel-action{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.carousel-viewport.is-paused{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--primary-light) var(--primary-soft)}
+.carousel-viewport.is-paused .specialty-track{transform:none!important}
+.specialty-track:focus-within{animation-play-state:paused!important}
+.exam-track{animation-duration:95s}
+.alameda-site .hero-copy{text-align:center}
+.alameda-site .hero-premium h1{margin-left:auto;margin-right:auto;text-align:center}
+.alameda-site .hero-premium .hero-actions{justify-content:center}
+.alameda-site .hero-copy>p{margin-left:auto;margin-right:auto}
+.alameda-site .eyebrow,.alameda-site .faq-kicker{color:var(--primary)}
+.alameda-site .care-section,.alameda-site .closing-cta{background:var(--primary)}
+.alameda-site .site-footer{background:color-mix(in oklab,var(--primary) 80%,var(--ink))}
+.alameda-site .eyebrow-light,.alameda-site .care-copy h2 em,.alameda-site .closing-inner h2 em{color:var(--primary-light)}
+.alameda-site .care-points article{align-items:center;text-align:center;justify-content:center}
+.alameda-site .care-points article>span{margin:0 auto;background:color-mix(in oklab,var(--white) 13%,transparent);color:var(--primary-light)}
+.alameda-site .care-points p,.alameda-site .care-copy>p,.alameda-site .closing-inner>p{color:color-mix(in oklab,var(--white) 85%,var(--primary))}
+.alameda-site .hero-float-icon,.alameda-site .how-icon,.alameda-site .faq-premium .faq-toggle{background:var(--primary-soft);color:var(--primary)}
+.alameda-site .hero-float-card b,.alameda-site .hero-float-arrow,.alameda-site .faq-premium .faq-item>p a{color:var(--primary)}
+.alameda-site .hero-premium:before{border-color:color-mix(in oklab,var(--primary) 13%,transparent);box-shadow:0 0 0 48px color-mix(in oklab,var(--primary) 3%,transparent),0 0 0 100px color-mix(in oklab,var(--primary) 2%,transparent)}
+.alameda-site .hero-premium .hero-shape-one{background:color-mix(in oklab,var(--primary) 5%,transparent)}
+.alameda-site .location-item>span{background:var(--primary-soft)}
+.alameda-site .button-secondary:hover{background:var(--primary-soft);border-color:var(--primary-light)}
+.alameda-site .button-white{background:var(--action);border-color:var(--action);color:var(--action-foreground)}
+.alameda-site .button-white:hover{background:var(--action-dark);border-color:var(--action-dark)}
+.alameda-site .exam-note,.alameda-site .how-bottom,.alameda-site .about-numbers>div,.alameda-site .video-section{background:var(--primary-soft);border-color:var(--line)}
+.alameda-site .footer-brand .brand-copy strong b,.alameda-site .footer-column svg,.alameda-site .footer-bottom a{color:var(--primary-light)}
+.reviews-invitation{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:1050px;margin:0 auto;padding:42px;border:1px solid var(--line);border-radius:26px;background:var(--white);box-shadow:0 18px 45px color-mix(in oklab,var(--primary) 6%,transparent)}
+.reviews-invitation-copy h3,.review-feedback-card h3{margin:14px 0;color:var(--primary);font-family:Manrope,sans-serif;font-size:28px;line-height:1.3;letter-spacing:-.8px}
+.reviews-invitation-copy p,.review-feedback-card p{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 22px}
+.review-profile-icons{display:flex;margin:0 0 23px;padding-left:8px}
+.review-profile-icons span{display:grid;place-items:center;width:50px;height:50px;margin-left:-8px;border:3px solid var(--white);border-radius:50%;background:var(--primary-soft);color:var(--primary)}
+.review-profile-icons span:nth-child(2){background:var(--primary-light)}
+.review-feedback-card{padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--primary-soft)}
+.review-quote{width:36px;height:36px;color:var(--primary)}
+.review-feedback-card h3{font-size:23px}
+.review-feedback-card p{margin-bottom:15px}
+.review-feedback-card ul{display:grid;gap:17px;padding:0;margin:0 0 25px;list-style:none}
+.review-feedback-card li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--primary)}
+.review-feedback-card li svg{flex:none}
+.review-feedback-note{display:block;padding-top:19px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
+@media(max-width:650px){
+ .specialties-section .specialty-card,.exams-section .specialty-card{width:260px;height:310px}
+ .specialties-section .specialty-card>img,.exams-section .specialty-card>img{height:222px}
+ .specialties-section .specialty-copy strong,.exams-section .specialty-copy strong{font-size:16px}
+ .reviews-invitation{grid-template-columns:1fr;gap:24px;padding:24px 20px;border-radius:20px;text-align:center}
+ .review-profile-icons{justify-content:center}
+ .reviews-invitation-copy h3{font-size:26px}
+ .reviews-invitation-copy .button{width:100%;font-size:12px;padding:0 12px}
+ .review-feedback-card{padding:24px 18px;text-align:left}
+}

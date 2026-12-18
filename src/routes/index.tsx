@@ -15,13 +15,26 @@ import specialtyImage11 from "@/assets/especialidade-12-ortopedia.png.asset.json
 import specialtyImage12 from "@/assets/especialidade-13-otorrinolaringologia.png.asset.json";
 import specialtyImage13 from "@/assets/especialidade-14-reumatologia.png.asset.json";
 import specialtyImage14 from "@/assets/especialidade-15-urologia.png.asset.json";
+import examImage0 from "@/assets/exame-01-bioimpedancia.png.asset.json";
+import examImage1 from "@/assets/exame-02-colonoscopia.png.asset.json";
+import examImage2 from "@/assets/exame-03-densitometria-ossea.png.asset.json";
+import examImage3 from "@/assets/exame-04-dopplerfluxometria.png.asset.json";
+import examImage4 from "@/assets/exame-05-endoscopia-digestiva.png.asset.json";
+import examImage5 from "@/assets/exame-06-exames-laboratoriais.png.asset.json";
+import examImage6 from "@/assets/exame-07-manometria.png.asset.json";
+import examImage7 from "@/assets/exame-08-phmetria.png.asset.json";
+import examImage8 from "@/assets/exame-09-raio-x-digital.png.asset.json";
+import examImage9 from "@/assets/exame-10-tomografia-computadorizada.png.asset.json";
+import examImage10 from "@/assets/exame-11-ultrassonografia.png.asset.json";
+import examImage11 from "@/assets/exame-12-urofluxometria.png.asset.json";
+import examImage12 from "@/assets/exame-13-urodinamica.png.asset.json";
 import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
 import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
 import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
 import {
   ArrowRight, CalendarDays, ChevronDown, Clock3, ClipboardCheck,
   FlaskConical, HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine,
-  ShieldCheck, Stethoscope, Navigation, X, Star
+  ShieldCheck, Stethoscope, Navigation, X, UserRound, Quote
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -62,19 +75,19 @@ const specialties = [
 ] as const;
 
 const exams = [
-  ["Bioimpedância", "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=760&q=85", "Avaliação que estima a composição corporal, como proporções de massa muscular, gordura e água. A equipe orienta sobre as condições necessárias para realizar o exame."],
-  ["Colonoscopia", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85", "Exame que permite visualizar o interior do intestino grosso por meio de um aparelho flexível com câmera. O preparo deve ser seguido conforme orientação médica."],
-  ["Densitometria Óssea", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85", "Exame de imagem utilizado para avaliar a densidade mineral dos ossos e auxiliar na investigação de alterações como osteopenia e osteoporose."],
-  ["Dopplerfluxometria", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85", "Ultrassonografia com Doppler que avalia o fluxo sanguíneo nos vasos, ajudando a observar a circulação em diferentes regiões do corpo."],
-  ["Endoscopia Digestiva", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85", "Exame que utiliza uma câmera fina e flexível para observar o esôfago, o estômago e a parte inicial do intestino delgado."],
-  ["Exames laboratoriais", "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=760&q=85", "Análises de amostras biológicas, como sangue e urina, que auxiliam na prevenção, investigação e acompanhamento de diversas condições de saúde."],
-  ["Manometria", "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=760&q=85", "Exame funcional que mede a pressão e a coordenação das contrações em estruturas do sistema digestivo, conforme a região avaliada."],
-  ["pHmetria", "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=760&q=85", "Exame que monitora a acidez e a ocorrência de refluxo ao longo de um período, contribuindo para a investigação de sintomas digestivos."],
-  ["Raio-X Digital", "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&w=760&q=85", "Exame de imagem que utiliza raios X para produzir imagens de estruturas internas, apoiando a avaliação médica de diferentes regiões do corpo."],
-  ["Tomografia Computadorizada", "https://images.unsplash.com/photo-1530497610245-342a8f9f4a6a?auto=format&fit=crop&w=760&q=85", "Exame de imagem que combina raios X e processamento computadorizado para gerar imagens detalhadas em cortes de órgãos e estruturas internas."],
-  ["Ultrassonografia", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85", "Exame de imagem que utiliza ondas sonoras para observar órgãos, tecidos e estruturas internas, sem utilizar radiação ionizante."],
-  ["Urofluxometria", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85", "Exame não invasivo que mede o fluxo da urina durante a micção e pode auxiliar na avaliação do funcionamento do trato urinário."],
-  ["Urodinâmica", "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=760&q=85", "Conjunto de testes que avalia o funcionamento da bexiga e da uretra durante o enchimento e o esvaziamento da bexiga."]
+  ["Bioimpedância", examImage0.url, "Avaliação que estima a composição corporal, como proporções de massa muscular, gordura e água. A equipe orienta sobre as condições necessárias para realizar o exame."],
+  ["Colonoscopia", examImage1.url, "Exame que permite visualizar o interior do intestino grosso por meio de um aparelho flexível com câmera. O preparo deve ser seguido conforme orientação médica."],
+  ["Densitometria Óssea", examImage2.url, "Exame de imagem utilizado para avaliar a densidade mineral dos ossos e auxiliar na investigação de alterações como osteopenia e osteoporose."],
+  ["Dopplerfluxometria", examImage3.url, "Ultrassonografia com Doppler que avalia o fluxo sanguíneo nos vasos, ajudando a observar a circulação em diferentes regiões do corpo."],
+  ["Endoscopia Digestiva", examImage4.url, "Exame que utiliza uma câmera fina e flexível para observar o esôfago, o estômago e a parte inicial do intestino delgado."],
+  ["Exames laboratoriais", examImage5.url, "Análises de amostras biológicas, como sangue e urina, que auxiliam na prevenção, investigação e acompanhamento de diversas condições de saúde."],
+  ["Manometria", examImage6.url, "Exame funcional que mede a pressão e a coordenação das contrações em estruturas do sistema digestivo, conforme a região avaliada."],
+  ["pHmetria", examImage7.url, "Exame que monitora a acidez e a ocorrência de refluxo ao longo de um período, contribuindo para a investigação de sintomas digestivos."],
+  ["Raio-X Digital", examImage8.url, "Exame de imagem que utiliza raios X para produzir imagens de estruturas internas, apoiando a avaliação médica de diferentes regiões do corpo."],
+  ["Tomografia Computadorizada", examImage9.url, "Exame de imagem que combina raios X e processamento computadorizado para gerar imagens detalhadas em cortes de órgãos e estruturas internas."],
+  ["Ultrassonografia", examImage10.url, "Exame de imagem que utiliza ondas sonoras para observar órgãos, tecidos e estruturas internas, sem utilizar radiação ionizante."],
+  ["Urofluxometria", examImage11.url, "Exame não invasivo que mede o fluxo da urina durante a micção e pode auxiliar na avaliação do funcionamento do trato urinário."],
+  ["Urodinâmica", examImage12.url, "Conjunto de testes que avalia o funcionamento da bexiga e da uretra durante o enchimento e o esvaziamento da bexiga."]
 ] as const;
 
 function detailSpecialty(name: string) {
@@ -108,14 +121,16 @@ const faqItems = [
 
 function Index() {
   const [carouselPlaying, setCarouselPlaying] = useState(false);
+  const [examsPlaying, setExamsPlaying] = useState(false);
   useEffect(() => {
-    setCarouselPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setCarouselPlaying(!motion.matches);
+    setExamsPlaying(!motion.matches);
+    const handleMotion = () => { if (motion.matches) { setCarouselPlaying(false); setExamsPlaying(false); } };
+    motion.addEventListener("change", handleMotion);
+    return () => motion.removeEventListener("change", handleMotion);
   }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const currentTime = new Date();
-  const weekday = currentTime.getDay();
-  const currentMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();
-  const clinicOpen = (weekday >= 1 && weekday <= 4 && currentMinutes >= 420 && currentMinutes < 1080) || (weekday === 5 && currentMinutes >= 420 && currentMinutes < 1020);
   const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
   const [countsVisible, setCountsVisible] = useState(false);
   const [specialtyCount, setSpecialtyCount] = useState(0);
@@ -163,7 +178,6 @@ function Index() {
         <div className="hero-shape hero-shape-one"/><div className="hero-shape hero-shape-two"/>
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
-            <span className="hero-status"><i/>{clinicOpen ? "Aberto agora" : "Seg a qui, 7h às 18h · Sex, 7h às 17h"}</span>
             <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
             <p>O Centro Médico Alameda é uma policlínica referência no Setor Oeste, em Goiânia: consultas em 15 especialidades e exames clínicos, laboratoriais e de imagem, tudo em um só lugar.</p>
             <div className="hero-actions">
@@ -229,10 +243,10 @@ function Index() {
           </div>
         </div>
         <div className={`carousel-viewport${carouselPlaying ? "" : " is-paused"}`}>
-          <div className="specialty-track" style={{ animationPlayState: carouselPlaying ? "running" : "paused" }}>
-            {[...specialties,...specialties].map(([name,description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
+          <div className="specialty-track" onFocusCapture={() => setCarouselPlaying(false)} style={{ animationPlayState: carouselPlaying ? "running" : "paused" }}>
+            {[...specialties,...specialties].map(([name,_description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1024} height={1536} loading="lazy"/>
-              <span className="specialty-copy"><span>ESPECIALIDADE MÉDICA</span><strong>{name}</strong><span>{description}</span><b>Ver resumo <ArrowRight size={15}/></b></span>
+              <span className="specialty-copy"><strong>{name}</strong><b>Ver resumo <ArrowRight size={15}/></b></span>
             </button>)}
           </div>
         </div>
@@ -246,12 +260,17 @@ function Index() {
             <h2>Mais recursos para acompanhar sua <em>saúde.</em></h2>
             <p>Consulte os exames oferecidos e fale com nossa equipe para receber informações sobre disponibilidade, preparo e agendamento.</p>
           </div>
-          <div className="exam-grid">
-            {exams.map(([name,image,description],i)=><button type="button" className="exam-card" key={name} onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Saiba mais sobre o exame ${name}`}>
-              <span className="exam-image"><img src={image} alt={`Imagem ilustrativa de exame: ${name}`} loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></span>
-              <span className="exam-name"><strong>{name}</strong><span>Ver resumo <ArrowRight size={15}/></span></span>
+        </div>
+        <div className={`carousel-viewport${examsPlaying ? "" : " is-paused"}`}>
+          <div className="specialty-track exam-track" onFocusCapture={() => setExamsPlaying(false)} style={{ animationPlayState: examsPlaying ? "running" : "paused" }}>
+            {[...exams,...exams].map(([name,image,description],i)=><button type="button" className="specialty-card exam-carousel-card" key={name+i} onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Saiba mais sobre o exame ${name}`}>
+              <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1024} height={1536} loading="lazy"/>
+              <span className="specialty-copy"><strong>{name}</strong><b>Ver resumo <ArrowRight size={15}/></b></span>
             </button>)}
           </div>
+        </div>
+        <div className="site-container">
+          <div className="carousel-action"><button type="button" className="button button-secondary" onClick={() => setExamsPlaying((playing) => !playing)}>{examsPlaying ? "Pausar carrossel de exames" : "Continuar carrossel de exames"}</button></div>
           <div className="exam-note"><ClipboardCheck/><p><strong>Precisa de orientação?</strong> O preparo e as recomendações variam conforme o exame. Confirme as instruções com nossa equipe antes do atendimento.</p><button className="button button-primary" onClick={() => contact("Olá! Gostaria de informações sobre agendamento e preparo de exames.")}>Informações sobre exames</button></div>
         </div>
       </section>
@@ -272,23 +291,26 @@ function Index() {
       <section className="section reviews-section" id="avaliacoes">
         <div className="site-container">
           <div className="section-heading centered">
-            <span className="eyebrow">RELATOS ILUSTRATIVOS</span>
-            <h2>Um atendimento pensado para acolher <em>você.</em></h2>
-            <p>Veja exemplos fictícios de situações que podem fazer parte da jornada de atendimento em uma clínica multidisciplinar.</p>
+            <span className="eyebrow">AVALIAÇÕES</span>
+            <h2>Sua experiência importa para <em>nós.</em></h2>
+            <p>Cada opinião ajuda a construir um cuidado mais próximo. Conte como foi sua experiência com o Centro Médico Alameda.</p>
           </div>
-          <div className="testimonial-viewport">
-            <div className="testimonial-carousel">
-              {[0,1,2,0,1,2].map((item,index)=><article className="testimonial-card fictional-card" key={index}>
-                <span className="fictional-stamp">DEPOIMENTO FICTÍCIO</span>
-                <div className="testimonial-stars" aria-label="Estrelas ilustrativas"><Star/><Star/><Star/><Star/><Star/></div>
-                <span className="testimonial-label">EXEMPLO ILUSTRATIVO</span>
-                <h3>{["A importância de encontrar vários cuidados","Organização em cada etapa","Atenção durante o atendimento"][item]}</h3>
-                <p>{["Ter diferentes especialidades em um mesmo centro médico pode facilitar a organização dos cuidados e dos retornos necessários.","Receber orientações sobre horários, preparo e etapas do atendimento ajuda a pessoa a se planejar com mais tranquilidade.","Uma comunicação clara e acolhedora faz diferença para quem procura informações sobre consultas e exames."][item]}</p>
-                <span className="fictional-author">{["Situação ilustrativa 01","Situação ilustrativa 02","Situação ilustrativa 03"][item]}</span>
-              </article>)}
+          <div className="reviews-invitation">
+            <div className="reviews-invitation-copy">
+              <div className="review-profile-icons" aria-hidden="true"><span><UserRound/></span><span><UserRound/></span><span><UserRound/></span></div>
+              <span className="eyebrow">QUEREMOS OUVIR VOCÊ</span>
+              <h3>Um espaço para a sua voz.</h3>
+              <p>Foi atendido na clínica? Compartilhe o que marcou seu atendimento, desde o primeiro contato até a consulta ou o exame.</p>
+              <button className="button button-primary" onClick={() => contact("Olá! Fui atendido no Centro Médico Alameda e gostaria de compartilhar minha avaliação.")}><MessageCircle size={18}/> Compartilhar minha experiência</button>
+            </div>
+            <div className="review-feedback-card">
+              <Quote aria-hidden="true" className="review-quote"/>
+              <h3>O que faz diferença para você?</h3>
+              <p>Sua opinião pode abordar:</p>
+              <ul><li><MessageCircle size={18}/> Clareza nas orientações</li><li><CalendarDays size={18}/> Facilidade para agendar</li><li><HeartPulse size={18}/> Atenção durante o atendimento</li></ul>
+              <span className="review-feedback-note">Um relato seu. Uma oportunidade de cuidar melhor.</span>
             </div>
           </div>
-          <p className="reviews-disclaimer"><strong>Importante:</strong> todos os textos desta seção são fictícios, criados apenas para demonstrar o formato visual. Não representam pacientes, avaliações ou experiências reais da clínica. As estrelas são apenas elementos gráficos ilustrativos.</p>
         </div>
       </section>
 
