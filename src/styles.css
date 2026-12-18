@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
 
 :root{font-family:'DM Sans',sans-serif;color:#41494f;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
@@ -793,4 +792,45 @@ img{max-width:100%}
  .quick-info-premium .quick-info-grid>div:last-child{border-bottom:0}
  .quick-info-premium .quick-info-grid>div>span:last-child{align-items:flex-start;text-align:left}
  .quick-info-premium .quick-info-grid small,.quick-info-premium .quick-info-grid strong{text-align:left}
+}
+
+/* Imagens quadradas completas, títulos claros e ações de resumo. */
+.alameda-site .specialty-card{width:290px;height:auto;display:flex;flex-direction:column;cursor:default;border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:0 10px 26px color-mix(in oklab,var(--primary) 7%,transparent);transition:box-shadow .2s,border-color .2s}
+.alameda-site .specialty-card:hover{border-color:var(--primary-light);box-shadow:0 14px 32px color-mix(in oklab,var(--primary) 12%,transparent)}
+.alameda-site .specialty-card>img{position:static;inset:auto;width:100%;height:auto;min-height:0;aspect-ratio:1;object-fit:contain;transform:none;flex:none}
+.alameda-site .specialty-copy{position:static;flex:1;min-height:132px;align-items:center;justify-content:space-between;gap:15px;padding:18px 16px 20px;text-align:center}
+.alameda-site .specialty-copy h3{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;color:var(--primary);font:700 18px/1.35 'Sora',sans-serif;letter-spacing:-.4px;overflow-wrap:anywhere}
+.alameda-site .summary-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 17px;border:0;border-radius:999px;background:var(--action);color:var(--action-foreground);font-size:14px;font-weight:700;transition:background .2s}
+.alameda-site .summary-button:hover{background:var(--action-dark)}
+.alameda-site .summary-button:focus-visible,.carousel-toggle:focus-visible{outline:3px solid var(--primary-light);outline-offset:4px}
+.carousel-controls{display:flex;justify-content:center;margin:0 auto 15px}
+.carousel-toggle{border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:var(--white);color:var(--primary);font-size:14px;font-weight:600;min-height:42px}
+.alameda-site .specialty-track{animation-duration:105s!important}
+.alameda-site .exam-track{animation-duration:95s!important}
+.alameda-site .specialty-track:hover,.alameda-site .specialty-track:focus-within,.alameda-site .carousel-viewport.is-paused .specialty-track{animation-play-state:paused!important}
+.alameda-site .carousel-viewport.is-paused{overflow-x:auto}
+/* Escala de leitura consistente em toda a página. */
+.alameda-site{font-size:16px}
+.alameda-site .hero-copy>p,.alameda-site .section-heading>p,.alameda-site .about-content>p,.alameda-site .care-copy>p,.alameda-site .faq-intro>p,.alameda-site .closing-inner>p,.alameda-site .video-caption p,.alameda-site .how-step p,.alameda-site .care-points p,.alameda-site .exam-note p,.alameda-site .how-bottom p{font-size:16px;line-height:1.8}
+.alameda-site .eyebrow,.alameda-site .faq-kicker{font-size:12px;letter-spacing:1.4px}
+.alameda-site .button,.alameda-site .hero-premium .button{font-size:15px}
+.alameda-site .main-nav a{font-size:14px}
+.alameda-site .quick-info-grid strong{font-size:15px;line-height:1.6}
+.alameda-site .quick-info-grid small,.alameda-site .location-item small{font-size:12px;line-height:1.5}
+.alameda-site .about-numbers span,.alameda-site .image-label small,.alameda-site .hero-trust span,.alameda-site .location-item p{font-size:14px;line-height:1.6}
+.alameda-site .location-item strong,.alameda-site .care-points strong,.alameda-site .footer-column>strong{font-size:16px;line-height:1.5}
+.alameda-site .faq-premium .faq-item>button{font-size:16px;line-height:1.5}
+.alameda-site .faq-premium .faq-item>p,.alameda-site .detail-modal p{font-size:16px;line-height:1.8}
+.alameda-site .footer-column>a,.alameda-site .footer-column>span{font-size:14px;line-height:1.7}
+.alameda-site .footer-bottom,.alameda-site .brand-copy small,.alameda-site .reviews-demo-notice,.alameda-site .testimonial-person small{font-size:12px;line-height:1.6}
+.alameda-site .testimonial-card>p{font-size:16px;line-height:1.8}
+.alameda-site .testimonial-person strong{font-size:15px}
+@media(max-width:1200px) and (min-width:821px){.alameda-site .main-nav{display:none}.alameda-site .header-cta{margin-left:auto}}
+@media(max-width:650px){
+ .alameda-site .specialty-card{width:260px;border-radius:19px}
+ .alameda-site .specialty-copy{min-height:132px;padding:16px}
+ .alameda-site .specialty-copy h3{font-size:17px}
+ .alameda-site .brand-copy small{font-size:10px;letter-spacing:1px}
+ .alameda-site .header-cta{font-size:12px;padding:0 10px;gap:6px}
+ .alameda-site .hero-copy>p,.alameda-site .section-heading>p,.alameda-site .about-content>p,.alameda-site .care-copy>p,.alameda-site .closing-inner>p{font-size:16px}
 }

@@ -1,33 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import specialtyImage0 from "@/assets/especialidade-01-cardiologia.png.asset.json";
-import specialtyImage1 from "@/assets/especialidade-02-dermatologia.png.asset.json";
-import specialtyImage2 from "@/assets/especialidade-03-endocrinologia.png.asset.json";
-import specialtyImage3 from "@/assets/especialidade-04-endocrinologia-pediatrica.png.asset.json";
-import specialtyImage4 from "@/assets/especialidade-05-fisioterapia.png.asset.json";
-import specialtyImage5 from "@/assets/especialidade-06-gastroenterologia.png.asset.json";
-import specialtyImage6 from "@/assets/especialidade-07-ginecologia-e-obstetricia.png.asset.json";
-import specialtyImage7 from "@/assets/especialidade-08-nefrologia.png.asset.json";
-import specialtyImage8 from "@/assets/especialidade-09-neurologia.png.asset.json";
-import specialtyImage9 from "@/assets/especialidade-10-nutrologia.png.asset.json";
-import specialtyImage10 from "@/assets/especialidade-11-oncologia.png.asset.json";
-import specialtyImage11 from "@/assets/especialidade-12-ortopedia.png.asset.json";
-import specialtyImage12 from "@/assets/especialidade-13-otorrinolaringologia.png.asset.json";
-import specialtyImage13 from "@/assets/especialidade-14-reumatologia.png.asset.json";
-import specialtyImage14 from "@/assets/especialidade-15-urologia.png.asset.json";
-import examImage0 from "@/assets/exame-01-bioimpedancia.png.asset.json";
-import examImage1 from "@/assets/exame-02-colonoscopia.png.asset.json";
-import examImage2 from "@/assets/exame-03-densitometria-ossea.png.asset.json";
-import examImage3 from "@/assets/exame-04-dopplerfluxometria.png.asset.json";
-import examImage4 from "@/assets/exame-05-endoscopia-digestiva.png.asset.json";
-import examImage5 from "@/assets/exame-06-exames-laboratoriais.png.asset.json";
-import examImage6 from "@/assets/exame-07-manometria.png.asset.json";
-import examImage7 from "@/assets/exame-08-phmetria.png.asset.json";
-import examImage8 from "@/assets/exame-09-raio-x-digital.png.asset.json";
-import examImage9 from "@/assets/exame-10-tomografia-computadorizada.png.asset.json";
-import examImage10 from "@/assets/exame-11-ultrassonografia.png.asset.json";
-import examImage11 from "@/assets/exame-12-urofluxometria.png.asset.json";
-import examImage12 from "@/assets/exame-13-urodinamica.png.asset.json";
+import specialtyImage0 from "@/assets/especialidade-quadrado-01-cardiologia.png.asset.json";
+import specialtyImage1 from "@/assets/especialidade-quadrado-02-dermatologia.png.asset.json";
+import specialtyImage2 from "@/assets/especialidade-quadrado-03-endocrinologia.png.asset.json";
+import specialtyImage3 from "@/assets/especialidade-quadrado-04-endocrinologia-pediatrica.png.asset.json";
+import specialtyImage4 from "@/assets/especialidade-quadrado-05-fisioterapia.png.asset.json";
+import specialtyImage5 from "@/assets/especialidade-quadrado-06-gastroenterologia.png.asset.json";
+import specialtyImage6 from "@/assets/especialidade-quadrado-07-ginecologia-e-obstetricia.png.asset.json";
+import specialtyImage7 from "@/assets/especialidade-quadrado-08-nefrologia.png.asset.json";
+import specialtyImage8 from "@/assets/especialidade-quadrado-09-neurologia.png.asset.json";
+import specialtyImage9 from "@/assets/especialidade-quadrado-10-nutrologia.png.asset.json";
+import specialtyImage10 from "@/assets/especialidade-quadrado-11-oncologia.png.asset.json";
+import specialtyImage11 from "@/assets/especialidade-quadrado-12-ortopedia.png.asset.json";
+import specialtyImage12 from "@/assets/especialidade-quadrado-13-otorrinolaringologia.png.asset.json";
+import specialtyImage13 from "@/assets/especialidade-quadrado-14-reumatologia.png.asset.json";
+import specialtyImage14 from "@/assets/especialidade-quadrado-15-urologia.png.asset.json";
+import examImage0 from "@/assets/exame-quadrado-01-bioimpedancia.png.asset.json";
+import examImage1 from "@/assets/exame-quadrado-02-colonoscopia.png.asset.json";
+import examImage2 from "@/assets/exame-quadrado-03-densitometria-ossea.png.asset.json";
+import examImage3 from "@/assets/exame-quadrado-04-dopplerfluxometria.png.asset.json";
+import examImage4 from "@/assets/exame-quadrado-05-endoscopia-digestiva.png.asset.json";
+import examImage5 from "@/assets/exame-quadrado-06-exames-laboratoriais.png.asset.json";
+import examImage6 from "@/assets/exame-quadrado-07-manometria.png.asset.json";
+import examImage7 from "@/assets/exame-quadrado-08-phmetria.png.asset.json";
+import examImage8 from "@/assets/exame-quadrado-09-raio-x-digital.png.asset.json";
+import examImage9 from "@/assets/exame-quadrado-10-tomografia-computadorizada.png.asset.json";
+import examImage10 from "@/assets/exame-quadrado-11-ultrassonografia.png.asset.json";
+import examImage11 from "@/assets/exame-quadrado-12-urofluxometria.png.asset.json";
+import examImage12 from "@/assets/exame-quadrado-13-urodinamica.png.asset.json";
 import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
 import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
 import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
@@ -122,6 +122,15 @@ const faqItems = [
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
+  const [specialtiesPlaying, setSpecialtiesPlaying] = useState(false);
+  const [examsPlaying, setExamsPlaying] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => { setSpecialtiesPlaying(!preference.matches); setExamsPlaying(!preference.matches); };
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
   const [countsVisible, setCountsVisible] = useState(false);
   const [specialtyCount, setSpecialtyCount] = useState(0);
   const [examCount, setExamCount] = useState(0);
@@ -222,12 +231,13 @@ function Index() {
             <p>Conheça as áreas de atendimento do Centro Médico Alameda. Nossa equipe pode orientar você sobre profissionais e horários disponíveis.</p>
           </div>
         </div>
-        <div className="carousel-viewport">
-          <div className="specialty-track">
-            {[...specialties,...specialties].map(([name,description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
-              <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1024} height={1536} loading="lazy"/>
-              <span className="specialty-copy"><strong>{name}</strong><p>{description}</p><b>Ver detalhes <ArrowRight size={15}/></b></span>
-            </button>)}
+        <div className="site-container carousel-controls"><button type="button" className="carousel-toggle" onClick={() => setSpecialtiesPlaying(value => !value)}>{specialtiesPlaying ? "Pausar carrossel de especialidades" : "Continuar carrossel de especialidades"}</button></div>
+        <div className={`carousel-viewport${specialtiesPlaying ? "" : " is-paused"}`}>
+          <div className="specialty-track" style={{animationPlayState:specialtiesPlaying ? "running" : "paused"}}>
+            {[...specialties,...specialties].map(([name,,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
+              <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1254} height={1254} loading="lazy"/>
+              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+            </article>)}
           </div>
         </div>
         <div className="site-container carousel-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Agendar uma consulta</button></div>
@@ -241,12 +251,13 @@ function Index() {
             <p>Consulte os exames oferecidos e fale com nossa equipe para receber informações sobre disponibilidade, preparo e agendamento.</p>
           </div>
         </div>
-        <div className="carousel-viewport">
-          <div className="specialty-track exam-track">
-            {[...exams,...exams].map(([name,image,description],i)=><button type="button" className="specialty-card exam-carousel-card" key={name+i} onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Saiba mais sobre o exame ${name}`}>
-              <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1024} height={1536} loading="lazy"/>
-              <span className="specialty-copy"><strong>{name}</strong><p>{description}</p><b>Ver detalhes <ArrowRight size={15}/></b></span>
-            </button>)}
+        <div className="site-container carousel-controls"><button type="button" className="carousel-toggle" onClick={() => setExamsPlaying(value => !value)}>{examsPlaying ? "Pausar carrossel de exames" : "Continuar carrossel de exames"}</button></div>
+        <div className={`carousel-viewport${examsPlaying ? "" : " is-paused"}`}>
+          <div className="specialty-track exam-track" style={{animationPlayState:examsPlaying ? "running" : "paused"}}>
+            {[...exams,...exams].map(([name,image,description],i)=><article className="specialty-card exam-carousel-card" key={name+i} aria-hidden={i>=exams.length} inert={i>=exams.length}>
+              <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1254} height={1254} loading="lazy"/>
+              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+            </article>)}
           </div>
         </div>
         <div className="site-container">
