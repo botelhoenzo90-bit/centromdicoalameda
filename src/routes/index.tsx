@@ -120,16 +120,6 @@ const faqItems = [
 ];
 
 function Index() {
-  const [carouselPlaying, setCarouselPlaying] = useState(false);
-  const [examsPlaying, setExamsPlaying] = useState(false);
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setCarouselPlaying(!motion.matches);
-    setExamsPlaying(!motion.matches);
-    const handleMotion = () => { if (motion.matches) { setCarouselPlaying(false); setExamsPlaying(false); } };
-    motion.addEventListener("change", handleMotion);
-    return () => motion.removeEventListener("change", handleMotion);
-  }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
   const [countsVisible, setCountsVisible] = useState(false);
@@ -175,7 +165,7 @@ function Index() {
       </header>
 
       <section className="hero hero-premium hero-text-only" id="inicio">
-        <div className="hero-shape hero-shape-one"/><div className="hero-shape hero-shape-two"/>
+
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
             <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
@@ -228,19 +218,19 @@ function Index() {
         <div className="site-container">
           <div className="section-heading centered">
             <span className="eyebrow">CUIDADO MULTIDISCIPLINAR</span>
-            <h2>Especialidades médicas para diferentes <em>necessidades.</em></h2>
+            <h2>Especialidades médicas para cuidar de você em cada <em>necessidade.</em></h2>
             <p>Conheça as áreas de atendimento do Centro Médico Alameda. Nossa equipe pode orientar você sobre profissionais e horários disponíveis.</p>
           </div>
         </div>
-        <div className={`carousel-viewport${carouselPlaying ? "" : " is-paused"}`}>
-          <div className="specialty-track" onFocusCapture={() => setCarouselPlaying(false)} style={{ animationPlayState: carouselPlaying ? "running" : "paused" }}>
-            {[...specialties,...specialties].map(([name,_description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
+        <div className="carousel-viewport">
+          <div className="specialty-track">
+            {[...specialties,...specialties].map(([name,description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1024} height={1536} loading="lazy"/>
-              <span className="specialty-copy"><strong>{name}</strong><b>Ver resumo <ArrowRight size={15}/></b></span>
+              <span className="specialty-copy"><strong>{name}</strong><p>{description}</p><b>Ver detalhes <ArrowRight size={15}/></b></span>
             </button>)}
           </div>
         </div>
-        <div className="site-container carousel-action"><button type="button" className="button button-secondary" onClick={() => setCarouselPlaying((playing) => !playing)}>{carouselPlaying ? "Pausar carrossel" : "Continuar carrossel"}</button><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
+        <div className="site-container carousel-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Agendar uma consulta</button></div>
       </section>
 
       <section className="section exams-section" id="exames">
@@ -251,17 +241,17 @@ function Index() {
             <p>Consulte os exames oferecidos e fale com nossa equipe para receber informações sobre disponibilidade, preparo e agendamento.</p>
           </div>
         </div>
-        <div className={`carousel-viewport${examsPlaying ? "" : " is-paused"}`}>
-          <div className="specialty-track exam-track" onFocusCapture={() => setExamsPlaying(false)} style={{ animationPlayState: examsPlaying ? "running" : "paused" }}>
+        <div className="carousel-viewport">
+          <div className="specialty-track exam-track">
             {[...exams,...exams].map(([name,image,description],i)=><button type="button" className="specialty-card exam-carousel-card" key={name+i} onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Saiba mais sobre o exame ${name}`}>
               <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1024} height={1536} loading="lazy"/>
-              <span className="specialty-copy"><strong>{name}</strong><b>Ver resumo <ArrowRight size={15}/></b></span>
+              <span className="specialty-copy"><strong>{name}</strong><p>{description}</p><b>Ver detalhes <ArrowRight size={15}/></b></span>
             </button>)}
           </div>
         </div>
         <div className="site-container">
-          <div className="carousel-action"><button type="button" className="button button-secondary" onClick={() => setExamsPlaying((playing) => !playing)}>{examsPlaying ? "Pausar carrossel de exames" : "Continuar carrossel de exames"}</button></div>
-          <div className="exam-note"><ClipboardCheck/><p><strong>Precisa de orientação?</strong> O preparo e as recomendações variam conforme o exame. Confirme as instruções com nossa equipe antes do atendimento.</p><button className="button button-primary" onClick={() => contact("Olá! Gostaria de informações sobre agendamento e preparo de exames.")}>Informações sobre exames</button></div>
+          <div className="exam-note"><ClipboardCheck/><p><strong>Precisa de orientação?</strong> O preparo e as recomendações variam conforme o exame. Confirme as instruções com nossa equipe antes do atendimento.</p></div>
+          <div className="carousel-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de agendar um exame e receber orientações sobre o preparo.")}><CalendarDays size={17}/> Agendar um exame</button></div>
         </div>
       </section>
 
