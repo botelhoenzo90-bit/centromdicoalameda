@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   Activity, ArrowRight, CalendarDays, Check, ChevronDown, Clock3, FlaskConical,
   HeartPulse, MapPin, MessageCircle, Microscope, Phone, ScanLine, ShieldCheck,
-  Stethoscope, Syringe, Users, Building2, ClipboardList
+  Stethoscope, Users, ClipboardList
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -22,24 +22,11 @@ export const Route = createFileRoute("/")({
 
 const PHONE = "tel:+556232857333";
 const WHATSAPP = "https://wa.me/5562983098161";
-const specialties = [
-  "Cardiologia", "Dermatologia", "Endocrinologia", "Endocrinologia Pediátrica",
-  "Fisioterapia", "Gastroenterologia", "Ginecologia e Obstetrícia", "Nefrologia",
-  "Neurologia", "Nutrologia", "Oncologia", "Ortopedia",
-  "Otorrinolaringologia", "Reumatologia", "Urologia"
-];
 const exams = [
   "Bioimpedância", "Colonoscopia", "Densitometria Óssea", "Dopplerfluxometria",
   "Endoscopia Digestiva", "Exames laboratoriais", "Manometria", "pHmetria",
   "Raio-X Digital", "Tomografia Computadorizada", "Ultrassonografia",
   "Urofluxometria", "Urodinâmica"
-];
-const procedureSlides = [
-  { title: "Consultas médicas", image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85" },
-  { title: "Procedimentos clínicos", image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85" },
-  { title: "Avaliações especializadas", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
-  { title: "Atendimento multiprofissional", image: "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=900&q=85" },
-  { title: "Coleta e análises clínicas", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85" }
 ];
 const specialtySlides = [
   { title: "Cardiologia", image: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=900&q=85" },
