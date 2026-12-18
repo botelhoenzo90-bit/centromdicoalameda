@@ -871,10 +871,11 @@ img{max-width:100%}
 .alameda-site .how-bottom-button-only .button:hover{background:var(--action-dark);border-color:var(--action-dark);box-shadow:0 9px 20px color-mix(in oklab,var(--action) 22%,transparent)}
 @media(max-width:650px){
  .alameda-site .hero-premium .hero-layout{grid-template-columns:1fr;gap:24px;text-align:center}
- .alameda-site .hero-premium .hero-copy{align-items:center;max-width:100%}
- .alameda-site .hero-premium .hero-copy>p{margin-left:auto;margin-right:auto}
- .alameda-site .hero-premium .hero-actions{justify-content:center}
- .alameda-site .hero-premium .hero-photo-wrap{width:min(100%,500px);margin:0 auto 10px}
+ .alameda-site .hero-premium .hero-copy{display:contents}
+ .alameda-site .hero-premium h1{order:1}
+ .alameda-site .hero-premium .hero-copy>p{order:2;margin-left:auto;margin-right:auto}
+ .alameda-site .hero-premium .hero-photo-wrap{order:3;width:min(100%,500px);margin:0 auto}
+ .alameda-site .hero-premium .hero-actions{order:4;justify-content:center}
 }
 .alameda-site .detail-modal p{font-size:17px;line-height:1.85}
 .alameda-site .detail-modal{max-height:calc(100dvh - 40px);overflow-y:auto}
