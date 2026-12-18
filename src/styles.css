@@ -857,3 +857,25 @@ img{max-width:100%}
 .review-benefit p{max-width:290px;margin:0;color:var(--muted);font:400 14px/1.7 'Public Sans',sans-serif}
 .how-bottom-button-only{display:flex;justify-content:center;align-items:center}
 @media(max-width:760px){.reviews-benefits{grid-template-columns:1fr;gap:13px}.review-benefit{min-height:180px;padding:23px 20px}}
+
+
+/* Hero em coluna: imagem da clínica posicionada antes das ações. */
+.alameda-site .hero-premium .hero-layout{display:flex;flex-direction:column;align-items:center;gap:25px;text-align:center}
+.alameda-site .hero-premium .hero-copy{display:flex;flex-direction:column;align-items:center;width:100%;max-width:900px}
+.alameda-site .hero-premium .hero-copy>p{max-width:790px;margin-left:auto;margin-right:auto}
+.alameda-site .hero-premium .hero-photo-wrap{width:min(100%,690px);min-height:0;margin:0 auto}
+.alameda-site .hero-premium .hero-photo{width:100%;max-height:390px;object-fit:cover;object-position:center}
+.alameda-site .hero-premium .hero-actions{justify-content:center;margin-top:0}
+.alameda-site .specialties-section .specialty-card,.alameda-site .exams-section .specialty-card{height:390px;min-height:390px}
+.alameda-site .specialties-section .specialty-copy,.alameda-site .exams-section .specialty-copy{min-height:185px;justify-content:flex-start;gap:10px;padding:15px 16px}
+.alameda-site .specialties-section .specialty-copy h3,.alameda-site .exams-section .specialty-copy h3{min-height:0;font-size:16px}
+.alameda-site .specialties-section .specialty-copy p,.alameda-site .exams-section .specialty-copy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;color:var(--muted);font-size:12px;line-height:1.55;text-align:center}
+.alameda-site .specialties-section .summary-button,.alameda-site .exams-section .summary-button{margin-top:auto;min-height:36px;font-size:12px}
+@media(max-width:650px){
+ .alameda-site .hero-premium .hero-layout{gap:20px}
+ .alameda-site .hero-premium .hero-photo{max-height:260px;border-radius:18px}
+ .alameda-site .hero-premium .hero-actions{width:100%;flex-direction:column;align-items:stretch}
+ .alameda-site .hero-premium .hero-actions .button{width:100%;justify-content:center}
+ .alameda-site .specialties-section .specialty-card,.alameda-site .exams-section .specialty-card{height:380px;min-height:380px}
+ .alameda-site .specialties-section .specialty-copy,.alameda-site .exams-section .specialty-copy{min-height:185px}
+}

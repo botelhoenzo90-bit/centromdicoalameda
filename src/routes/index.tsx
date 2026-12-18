@@ -58,21 +58,21 @@ const WHATSAPP = "https://wa.me/5562983098161";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Alameda+das+Rosas%2C+1429%2C+Setor+Oeste%2C+Goi%C3%A2nia%2C+GO";
 
 const specialties = [
-  ["Cardiologia", "Acompanhamento da saúde cardiovascular.", specialtyImage0.url],
-  ["Dermatologia", "Cuidados e avaliação da saúde da pele.", specialtyImage1.url],
-  ["Endocrinologia", "Avaliação hormonal e metabólica.", specialtyImage2.url],
-  ["Endocrinologia Pediátrica", "Atenção à saúde hormonal na infância.", specialtyImage3.url],
-  ["Fisioterapia", "Reabilitação, movimento e funcionalidade.", specialtyImage4.url],
-  ["Gastroenterologia", "Avaliação do sistema digestivo.", specialtyImage5.url],
-  ["Ginecologia e Obstetrícia", "Cuidado integral à saúde da mulher.", specialtyImage6.url],
-  ["Nefrologia", "Acompanhamento da saúde dos rins.", specialtyImage7.url],
-  ["Neurologia", "Avaliação do sistema nervoso.", specialtyImage8.url],
-  ["Nutrologia", "Orientação clínica sobre nutrição e metabolismo.", specialtyImage9.url],
-  ["Oncologia", "Acompanhamento especializado em oncologia.", specialtyImage10.url],
-  ["Ortopedia", "Avaliação de ossos, articulações e movimento.", specialtyImage11.url],
-  ["Otorrinolaringologia", "Cuidados com ouvido, nariz e garganta.", specialtyImage12.url],
-  ["Reumatologia", "Avaliação de articulações e doenças reumáticas.", specialtyImage13.url],
-  ["Urologia", "Atenção à saúde do trato urinário.", specialtyImage14.url]
+  ["Cardiologia", "Avalia o coração, a pressão arterial e a circulação, com foco na prevenção e no acompanhamento da saúde cardiovascular.", specialtyImage0.url],
+  ["Dermatologia", "Investiga alterações da pele, cabelos e unhas, além de orientar cuidados e tratamentos para diferentes condições dermatológicas.", specialtyImage1.url],
+  ["Endocrinologia", "Acompanha alterações hormonais e metabólicas, como as relacionadas à tireoide, diabetes, colesterol e metabolismo.", specialtyImage2.url],
+  ["Endocrinologia Pediátrica", "Avalia crescimento, puberdade e alterações hormonais ou metabólicas em crianças e adolescentes.", specialtyImage3.url],
+  ["Fisioterapia", "Ajuda na recuperação dos movimentos, da força e da mobilidade, além de contribuir para a reabilitação e a funcionalidade.", specialtyImage4.url],
+  ["Gastroenterologia", "Investiga sintomas e condições do sistema digestivo, incluindo esôfago, estômago, intestinos, fígado e órgãos associados.", specialtyImage5.url],
+  ["Ginecologia e Obstetrícia", "Cuida da saúde íntima e reprodutiva da mulher, da prevenção ginecológica e do acompanhamento durante a gestação.", specialtyImage6.url],
+  ["Nefrologia", "Avalia a função dos rins e acompanha condições que podem afetar a filtragem do sangue, a pressão e o equilíbrio de líquidos.", specialtyImage7.url],
+  ["Neurologia", "Investiga sintomas e condições que afetam o cérebro, a medula e os nervos, como dores de cabeça, tonturas e alterações neurológicas.", specialtyImage8.url],
+  ["Nutrologia", "Avalia o estado nutricional e o metabolismo, orientando o cuidado médico relacionado à alimentação e à saúde geral.", specialtyImage9.url],
+  ["Oncologia", "Realiza avaliação e acompanhamento especializado de condições oncológicas, com atenção às necessidades de cada paciente.", specialtyImage10.url],
+  ["Ortopedia", "Avalia dores, lesões e alterações em ossos, articulações, músculos, tendões e estruturas responsáveis pelos movimentos.", specialtyImage11.url],
+  ["Otorrinolaringologia", "Cuida de condições do ouvido, nariz e garganta, incluindo audição, respiração, voz e equilíbrio.", specialtyImage12.url],
+  ["Reumatologia", "Investiga dores e inflamações que afetam articulações, músculos e tecidos conjuntivos, acompanhando doenças reumáticas.", specialtyImage13.url],
+  ["Urologia", "Avalia o trato urinário de mulheres e homens e a saúde do sistema reprodutor masculino.", specialtyImage14.url]
 ] as const;
 
 const exams = [
@@ -171,13 +171,13 @@ function Index() {
           <div className="hero-copy">
             <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
             <p>Encontre cuidado e praticidade em um só lugar. No Centro Médico Alameda, você conta com atendimento em diferentes especialidades e uma estrutura de exames para acompanhar cada etapa da sua saúde, no Setor Oeste, em Goiânia.</p>
+            <div className="hero-photo-wrap">
+              <img className="hero-photo" src={clinicPhoto.url} alt="Fachada do Centro Médico Alameda" width={640} height={640} fetchPriority="high"/>
+            </div>
             <div className="hero-actions">
               <a className="button hero-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Agendar pelo WhatsApp</a>
               <a className="button hero-specialties" href="#especialidades">Ver especialidades <ArrowRight size={17}/></a>
             </div>
-          </div>
-          <div className="hero-photo-wrap">
-            <img className="hero-photo" src={clinicPhoto.url} alt="Fachada do Centro Médico Alameda" width={640} height={640} fetchPriority="high"/>
           </div>
         </div>
       </section>
@@ -228,9 +228,9 @@ function Index() {
         </div>
         <div className="carousel-viewport">
           <div className="specialty-track">
-            {[...specialties,...specialties].map(([name,,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
+            {[...specialties,...specialties].map(([name,summary,image],i)=><article className="specialty-card" key={name+i} aria-hidden={i>=specialties.length} inert={i>=specialties.length}>
               <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1254} height={1254} loading="lazy"/>
-              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+              <div className="specialty-copy"><h3>{name}</h3><p>{summary}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Ver resumo de ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
         </div>
@@ -249,7 +249,7 @@ function Index() {
           <div className="specialty-track exam-track">
             {[...exams,...exams].map(([name,image,description],i)=><article className="specialty-card exam-carousel-card" key={name+i} aria-hidden={i>=exams.length} inert={i>=exams.length}>
               <img src={image} alt={`Imagem ilustrativa de exame: ${name}`} width={1254} height={1254} loading="lazy"/>
-              <div className="specialty-copy"><h3>{name}</h3><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
+              <div className="specialty-copy"><h3>{name}</h3><p>{description}</p><button type="button" className="summary-button" onClick={() => setSelectedDetail({title:name,description,type:"exame"})} aria-label={`Ver resumo do exame ${name}`}>Ver resumo <ArrowRight size={16}/></button></div>
             </article>)}
           </div>
         </div>
