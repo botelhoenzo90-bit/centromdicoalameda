@@ -863,7 +863,7 @@ img{max-width:100%}
 .alameda-site .hero-premium .hero-layout{display:flex;flex-direction:column;align-items:center;gap:25px;text-align:center}
 .alameda-site .hero-premium .hero-copy{display:flex;flex-direction:column;align-items:center;width:100%;max-width:900px}
 .alameda-site .hero-premium .hero-copy>p{max-width:790px;margin-left:auto;margin-right:auto}
-.alameda-site .hero-premium .hero-photo-wrap{width:min(100%,540px);min-height:0;margin:26px auto 22px;order:0}
+.alameda-site .hero-premium .hero-photo-wrap{width:min(100%,500px);min-height:0;margin:26px auto 22px;order:0}
 .alameda-site .hero-premium .hero-photo{width:100%;height:auto;object-fit:contain;object-position:center}
 .alameda-site .detail-modal p{font-size:17px;line-height:1.85}
 .alameda-site .detail-modal{max-height:calc(100dvh - 40px);overflow-y:auto}
