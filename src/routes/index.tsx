@@ -126,7 +126,7 @@ function Index() {
             <span className="brand-copy"><strong>Centro Médico <b>Alameda</b></strong><small>POLICLÍNICA • GOIÂNIA</small></span>
           </a>
           <nav className="main-nav" aria-label="Navegação principal">
-            <a href="#sobre">A clínica</a><a href="#especialidades">Especialidades</a><a href="#exames">Exames</a><a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a>
+            <a href="#sobre">A clínica</a><a href="#especialidades">Especialidades</a><a href="#exames">Exames</a><a href="#como-funciona">Como funciona</a><a href="#video">Vídeo</a><a href="#avaliacoes">Depoimentos</a><a href="#localizacao">Localização</a>
           </nav>
           <button className="button button-primary header-cta" onClick={() => contact("Olá! Gostaria de agendar uma consulta no Centro Médico Alameda.")}><CalendarDays size={17}/> Agendar consulta</button>
         </div>
@@ -237,22 +237,68 @@ function Index() {
       <section className="section reviews-section" id="avaliacoes">
         <div className="site-container">
           <div className="section-heading centered">
-            <span className="eyebrow">AVALIAÇÕES E EXPERIÊNCIAS</span>
-            <h2>Conheça a experiência de outros <em>pacientes.</em></h2>
-            <p>Veja as avaliações publicadas por pacientes e conheça relatos reais sobre o atendimento do Centro Médico Alameda.</p>
+            <span className="eyebrow">RELATOS ILUSTRATIVOS</span>
+            <h2>Um atendimento pensado para acolher <em>você.</em></h2>
+            <p>Veja exemplos fictícios de situações que podem fazer parte da jornada de atendimento em uma clínica multidisciplinar.</p>
           </div>
           <div className="testimonial-viewport">
             <div className="testimonial-carousel">
-              {[0,1,2,0,1,2].map((item,index)=><article className="testimonial-card" key={index}>
-                <div className="testimonial-stars" aria-label="Ícones de estrelas"><Star/><Star/><Star/><Star/><Star/></div>
-                <span className="testimonial-label">AVALIAÇÕES NO GOOGLE</span>
-                <h3>{["Experiência de atendimento","Estrutura e serviços","Opiniões de pacientes"][item]}</h3>
-                <p>{["Confira os comentários publicados por pacientes e conheça seus relatos sobre o atendimento.","Veja as avaliações públicas e informações compartilhadas por quem conhece a clínica.","Acesse os relatos originais e confira as experiências diretamente na plataforma."][item]}</p>
-                <a href="https://www.google.com/search?q=Centro+M%C3%A9dico+Alameda+Goi%C3%A2nia+avalia%C3%A7%C3%B5es" target="_blank" rel="noreferrer">Ler avaliações reais <ArrowRight size={16}/></a>
+              {[0,1,2,0,1,2].map((item,index)=><article className="testimonial-card fictional-card" key={index}>
+                <span className="fictional-stamp">DEPOIMENTO FICTÍCIO</span>
+                <div className="testimonial-stars" aria-label="Estrelas ilustrativas"><Star/><Star/><Star/><Star/><Star/></div>
+                <span className="testimonial-label">EXEMPLO ILUSTRATIVO</span>
+                <h3>{["A importância de encontrar vários cuidados","Organização em cada etapa","Atenção durante o atendimento"][item]}</h3>
+                <p>{["Ter diferentes especialidades em um mesmo centro médico pode facilitar a organização dos cuidados e dos retornos necessários.","Receber orientações sobre horários, preparo e etapas do atendimento ajuda a pessoa a se planejar com mais tranquilidade.","Uma comunicação clara e acolhedora faz diferença para quem procura informações sobre consultas e exames."][item]}</p>
+                <span className="fictional-author">{["Situação ilustrativa 01","Situação ilustrativa 02","Situação ilustrativa 03"][item]}</span>
               </article>)}
             </div>
           </div>
-          <p className="reviews-disclaimer">Os cards direcionam às avaliações públicas; os relatos e a nota atualizada são consultados diretamente no Google.</p>
+          <p className="reviews-disclaimer"><strong>Importante:</strong> todos os textos desta seção são fictícios, criados apenas para demonstrar o formato visual. Não representam pacientes, avaliações ou experiências reais da clínica. As estrelas são apenas elementos gráficos ilustrativos.</p>
+        </div>
+      </section>
+
+      <section className="section video-section" id="video">
+        <div className="site-container">
+          <div className="section-heading centered">
+            <span className="eyebrow">CONHEÇA NOSSO ESPAÇO</span>
+            <h2>Um pouco mais sobre o Centro Médico <em>Alameda.</em></h2>
+            <p>Conheça a proposta de atendimento, os serviços e a estrutura da clínica em uma apresentação institucional.</p>
+          </div>
+          <div className="video-showcase">
+            <div className="video-poster">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=88" alt="Ambiente hospitalar moderno e acolhedor" loading="lazy"/>
+              <div className="video-poster-overlay">
+                <span className="video-play-mark"><span/></span>
+                <strong>Vídeo institucional</strong>
+                <small>Apresentação do Centro Médico Alameda</small>
+              </div>
+              <span className="video-coming-soon">ESPAÇO RESERVADO PARA O VÍDEO DA CLÍNICA</span>
+            </div>
+            <div className="video-caption">
+              <div><span className="eyebrow">CONHEÇA DE PERTO</span><h3>Informação e acolhimento desde o primeiro contato.</h3><p>Esta área está preparada para receber o vídeo oficial da clínica, com imagens da estrutura, da equipe e dos serviços oferecidos.</p></div>
+              <button className="button button-primary" onClick={() => contact("Olá! Gostaria de receber mais informações sobre a estrutura e os serviços do Centro Médico Alameda.")}><MessageCircle size={17}/> Fale com nossa equipe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section how-section" id="como-funciona">
+        <div className="site-container">
+          <div className="section-heading centered">
+            <span className="eyebrow">COMO FUNCIONA</span>
+            <h2>Cuidar da saúde pode ser mais <em>simples.</em></h2>
+            <p>Entenda como entrar em contato, encontrar o atendimento adequado e se preparar para sua consulta ou exame.</p>
+          </div>
+          <div className="how-steps">
+            <article className="how-step"><span className="how-number">01</span><span className="how-icon"><MessageCircle/></span><h3>Entre em contato</h3><p>Converse com a equipe pelo WhatsApp ou telefone e informe se procura uma consulta, exame ou orientação.</p></article>
+            <article className="how-step"><span className="how-number">02</span><span className="how-icon"><ClipboardCheck/></span><h3>Receba as orientações</h3><p>A equipe informa sobre disponibilidade, profissionais, horários e possíveis preparos necessários para o atendimento.</p></article>
+            <article className="how-step"><span className="how-number">03</span><span className="how-icon"><CalendarDays/></span><h3>Organize seu agendamento</h3><p>Confirme os detalhes do atendimento e as recomendações recebidas antes de comparecer à clínica.</p></article>
+            <article className="how-step"><span className="how-number">04</span><span className="how-icon"><HeartPulse/></span><h3>Realize seu atendimento</h3><p>Compareça no dia e horário combinados. Em caso de dúvidas, entre em contato com a equipe.</p></article>
+          </div>
+          <div className="how-bottom">
+            <p><strong>Não sabe por onde começar?</strong> Nossa equipe pode ajudar você a identificar o canal de atendimento e as informações necessárias.</p>
+            <button className="button button-primary" onClick={() => contact("Olá! Gostaria de ajuda para entender como funciona o atendimento no Centro Médico Alameda.")}><MessageCircle size={17}/> Quero orientação</button>
+          </div>
         </div>
       </section>
 
