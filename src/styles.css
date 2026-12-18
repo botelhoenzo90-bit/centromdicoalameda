@@ -878,3 +878,17 @@ img{max-width:100%}
 }
 .alameda-site .detail-modal p{font-size:17px;line-height:1.85}
 .alameda-site .detail-modal{max-height:calc(100dvh - 40px);overflow-y:auto}
+
+/* Cards da seção "Como funciona" em tons de azul. */
+.alameda-site .how-step{
+  background:#F3F7FF;
+  border:1px solid #D8E4F7;
+  box-shadow:0 9px 25px rgba(35,75,140,.07);
+}
+.alameda-site .how-number{color:#C4D5F0}
+.alameda-site .how-icon{
+  background:#E1ECFF;
+  color:#2458A6;
+}
+.alameda-site .how-step h3{color:#263F68}
+.alameda-site .how-step p{color:#647895}
