@@ -176,7 +176,7 @@ function Index() {
 
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
-            <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
+            <h1>Sua saúde merece <span className="hero-highlight">atenção e cuidado</span> de verdade.</h1>
             <p>Encontre cuidado e praticidade em um só lugar. No Centro Médico Alameda, você conta com atendimento em diferentes especialidades e uma estrutura de exames para acompanhar cada etapa da sua saúde, no Setor Oeste, em Goiânia.</p>
             <div className="hero-actions">
               <a className="button hero-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Agendar pelo WhatsApp</a>
