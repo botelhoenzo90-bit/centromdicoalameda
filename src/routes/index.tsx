@@ -29,6 +29,7 @@ import examImage10 from "@/assets/exame-quadrado-11-ultrassonografia.png.asset.j
 import examImage11 from "@/assets/exame-quadrado-12-urofluxometria.png.asset.json";
 import examImage12 from "@/assets/exame-quadrado-13-urodinamica.png.asset.json";
 import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
+import clinicGardenPhoto from "@/assets/fachada-alameda-jardim.png.asset.json";
 import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
 import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
 import {
@@ -164,7 +165,7 @@ function Index() {
         </div>
       </header>
 
-      <section className="hero hero-premium hero-text-only" id="inicio">
+      <section className="hero hero-premium" id="inicio">
 
         <div className="site-container hero-inner hero-layout">
           <div className="hero-copy">
@@ -174,6 +175,9 @@ function Index() {
               <a className="button hero-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Agendar pelo WhatsApp</a>
               <a className="button hero-specialties" href="#especialidades">Ver especialidades <ArrowRight size={17}/></a>
             </div>
+          </div>
+          <div className="hero-photo-wrap">
+            <img className="hero-photo" src={clinicPhoto.url} alt="Fachada do Centro Médico Alameda" width={640} height={640} fetchPriority="high"/>
           </div>
         </div>
       </section>
@@ -196,7 +200,7 @@ function Index() {
           </div>
           <div className="about-feature">
             <div className="about-image">
-              <img src={clinicPhoto.url} alt="Foto da clínica Centro Médico Alameda" width={640} height={640} loading="lazy"/>
+              <img src={clinicGardenPhoto.url} alt="Fachada e jardim do Centro Médico Alameda" width={608} height={608} loading="lazy"/>
               
             </div>
             <div className="about-content">
