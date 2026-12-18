@@ -628,3 +628,11 @@ img{max-width:100%}
 .floating-whatsapp:hover{background:transparent}
 .floating-whatsapp img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 @media(max-width:650px){.brand-logo{width:38px}.header-content{gap:8px}.header-cta{padding:0 10px;font-size:11px;flex:none}}
+
+/* Specialty photos retain the complete uploaded portrait. */
+.specialties-section .specialty-card{height:auto;display:flex;flex-direction:column;background:var(--green)}
+.specialties-section .specialty-card>img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;z-index:auto;transform:none}
+.specialties-section .specialty-copy{position:static;display:flex;flex:1;justify-content:center;min-height:205px;padding:20px 16px}
+.specialties-section .carousel-action{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.specialties-section .carousel-viewport.is-paused{overflow-x:auto}
+.specialties-section .specialty-track:focus-within{animation-play-state:paused!important}

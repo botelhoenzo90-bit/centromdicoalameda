@@ -1,5 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import specialtyImage0 from "@/assets/especialidade-01-cardiologia.png.asset.json";
+import specialtyImage1 from "@/assets/especialidade-02-dermatologia.png.asset.json";
+import specialtyImage2 from "@/assets/especialidade-03-endocrinologia.png.asset.json";
+import specialtyImage3 from "@/assets/especialidade-04-endocrinologia-pediatrica.png.asset.json";
+import specialtyImage4 from "@/assets/especialidade-05-fisioterapia.png.asset.json";
+import specialtyImage5 from "@/assets/especialidade-06-gastroenterologia.png.asset.json";
+import specialtyImage6 from "@/assets/especialidade-07-ginecologia-e-obstetricia.png.asset.json";
+import specialtyImage7 from "@/assets/especialidade-08-nefrologia.png.asset.json";
+import specialtyImage8 from "@/assets/especialidade-09-neurologia.png.asset.json";
+import specialtyImage9 from "@/assets/especialidade-10-nutrologia.png.asset.json";
+import specialtyImage10 from "@/assets/especialidade-11-oncologia.png.asset.json";
+import specialtyImage11 from "@/assets/especialidade-12-ortopedia.png.asset.json";
+import specialtyImage12 from "@/assets/especialidade-13-otorrinolaringologia.png.asset.json";
+import specialtyImage13 from "@/assets/especialidade-14-reumatologia.png.asset.json";
+import specialtyImage14 from "@/assets/especialidade-15-urologia.png.asset.json";
 import clinicPhoto from "@/assets/fachada-centro-medico-alameda.png.asset.json";
 import clinicLogo from "@/assets/logomarca-centro-medico-alameda.png.asset.json";
 import whatsappImage from "@/assets/whatsapp-alameda.png.asset.json";
@@ -29,21 +44,21 @@ const WHATSAPP = "https://wa.me/5562983098161";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Alameda+das+Rosas%2C+1429%2C+Setor+Oeste%2C+Goi%C3%A2nia%2C+GO";
 
 const specialties = [
-  ["Cardiologia", "Acompanhamento da saúde cardiovascular.", "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=760&q=85"],
-  ["Dermatologia", "Cuidados e avaliação da saúde da pele.", "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=760&q=85"],
-  ["Endocrinologia", "Avaliação hormonal e metabólica.", "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=760&q=85"],
-  ["Endocrinologia Pediátrica", "Atenção à saúde hormonal na infância.", "https://images.unsplash.com/photo-1632053002928-191b2a7c4f4f?auto=format&fit=crop&w=760&q=85"],
-  ["Fisioterapia", "Reabilitação, movimento e funcionalidade.", "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=760&q=85"],
-  ["Gastroenterologia", "Avaliação do sistema digestivo.", "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=760&q=85"],
-  ["Ginecologia e Obstetrícia", "Cuidado integral à saúde da mulher.", "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=760&q=85"],
-  ["Nefrologia", "Acompanhamento da saúde dos rins.", "https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=760&q=85"],
-  ["Neurologia", "Avaliação do sistema nervoso.", "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=760&q=85"],
-  ["Nutrologia", "Orientação clínica sobre nutrição e metabolismo.", "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=760&q=85"],
-  ["Oncologia", "Acompanhamento especializado em oncologia.", "https://images.unsplash.com/photo-1579684385127-1a6c7e7f2b5b?auto=format&fit=crop&w=760&q=85"],
-  ["Ortopedia", "Avaliação de ossos, articulações e movimento.", "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=760&q=85"],
-  ["Otorrinolaringologia", "Cuidados com ouvido, nariz e garganta.", "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=760&q=85"],
-  ["Reumatologia", "Avaliação de articulações e doenças reumáticas.", "https://images.unsplash.com/photo-1576091160501-bbe57469278b?auto=format&fit=crop&w=760&q=85"],
-  ["Urologia", "Atenção à saúde do trato urinário.", "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=760&q=85"]
+  ["Cardiologia", "Acompanhamento da saúde cardiovascular.", specialtyImage0.url],
+  ["Dermatologia", "Cuidados e avaliação da saúde da pele.", specialtyImage1.url],
+  ["Endocrinologia", "Avaliação hormonal e metabólica.", specialtyImage2.url],
+  ["Endocrinologia Pediátrica", "Atenção à saúde hormonal na infância.", specialtyImage3.url],
+  ["Fisioterapia", "Reabilitação, movimento e funcionalidade.", specialtyImage4.url],
+  ["Gastroenterologia", "Avaliação do sistema digestivo.", specialtyImage5.url],
+  ["Ginecologia e Obstetrícia", "Cuidado integral à saúde da mulher.", specialtyImage6.url],
+  ["Nefrologia", "Acompanhamento da saúde dos rins.", specialtyImage7.url],
+  ["Neurologia", "Avaliação do sistema nervoso.", specialtyImage8.url],
+  ["Nutrologia", "Orientação clínica sobre nutrição e metabolismo.", specialtyImage9.url],
+  ["Oncologia", "Acompanhamento especializado em oncologia.", specialtyImage10.url],
+  ["Ortopedia", "Avaliação de ossos, articulações e movimento.", specialtyImage11.url],
+  ["Otorrinolaringologia", "Cuidados com ouvido, nariz e garganta.", specialtyImage12.url],
+  ["Reumatologia", "Avaliação de articulações e doenças reumáticas.", specialtyImage13.url],
+  ["Urologia", "Atenção à saúde do trato urinário.", specialtyImage14.url]
 ] as const;
 
 const exams = [
@@ -92,6 +107,10 @@ const faqItems = [
 ];
 
 function Index() {
+  const [carouselPlaying, setCarouselPlaying] = useState(false);
+  useEffect(() => {
+    setCarouselPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const currentTime = new Date();
   const weekday = currentTime.getDay();
@@ -209,16 +228,15 @@ function Index() {
             <p>Conheça as áreas de atendimento do Centro Médico Alameda. Nossa equipe pode orientar você sobre profissionais e horários disponíveis.</p>
           </div>
         </div>
-        <div className="carousel-viewport">
-          <div className="specialty-track">
+        <div className={`carousel-viewport${carouselPlaying ? "" : " is-paused"}`}>
+          <div className="specialty-track" style={{ animationPlayState: carouselPlaying ? "running" : "paused" }}>
             {[...specialties,...specialties].map(([name,description,image],i)=><button type="button" className="specialty-card" key={name+i} onClick={() => setSelectedDetail({title:name,description:detailSpecialty(name),type:"especialidade"})} aria-label={`Saiba mais sobre ${name}`}>
-              <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} loading="lazy"/>
-              <span className="specialty-shade"/>
+              <img src={image} alt={`Imagem ilustrativa relacionada a ${name}`} width={1024} height={1536} loading="lazy"/>
               <span className="specialty-copy"><span>ESPECIALIDADE MÉDICA</span><strong>{name}</strong><span>{description}</span><b>Ver resumo <ArrowRight size={15}/></b></span>
             </button>)}
           </div>
         </div>
-        <div className="site-container carousel-action"><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
+        <div className="site-container carousel-action"><button type="button" className="button button-secondary" onClick={() => setCarouselPlaying((playing) => !playing)}>{carouselPlaying ? "Pausar carrossel" : "Continuar carrossel"}</button><button className="button button-primary" onClick={() => contact("Olá! Gostaria de consultar os horários e a disponibilidade das especialidades médicas.")}><CalendarDays size={17}/> Consultar disponibilidade</button></div>
       </section>
 
       <section className="section exams-section" id="exames">
