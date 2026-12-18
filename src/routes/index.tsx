@@ -80,15 +80,19 @@ function detailSpecialty(name: string) {
 }
 
 const faqItems = [
-  ["Quais especialidades estão disponíveis?", "O Centro Médico Alameda reúne 15 especialidades médicas. Consulte a lista nesta página e fale com nossa equipe para confirmar profissionais, horários e disponibilidade."],
-  ["Quais exames posso realizar na clínica?", "Entre os exames disponíveis estão exames de imagem, exames funcionais e laboratoriais. Nossa equipe pode orientar sobre disponibilidade, preparo e agendamento."],
-  ["Como faço para agendar uma consulta ou exame?", "Entre em contato pelo WhatsApp ou telefone. A equipe poderá orientar sobre horários, especialidades, preparo e agendamento."],
-  ["Onde fica o Centro Médico Alameda?", "Estamos na Alameda das Rosas, nº 1429, Setor Oeste, Goiânia – GO. Você pode abrir a rota diretamente pelo mapa desta página."],
-  ["Qual é o horário de funcionamento?", "De segunda a quinta-feira, das 7h às 18h. Às sextas-feiras, das 7h às 17h."]
+  ["Como faço para agendar uma consulta ou exame?", ""],
+  ["Qual é o horário de funcionamento?", ""],
+  ["Onde fica o Centro Médico Alameda?", ""],
+  ["Posso fazer a consulta e os exames no mesmo lugar?", ""],
+  ["Algum exame precisa de preparo antes?", ""]
 ];
 
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const currentTime = new Date();
+  const weekday = currentTime.getDay();
+  const currentMinutes = currentTime.getHours() * 60 + currentTime.getMinutes();
+  const clinicOpen = (weekday >= 1 && weekday <= 4 && currentMinutes >= 420 && currentMinutes < 1080) || (weekday === 5 && currentMinutes >= 420 && currentMinutes < 1020);
   const [selectedDetail, setSelectedDetail] = useState<{title:string; description:string; type:"especialidade"|"exame"} | null>(null);
   const [countsVisible, setCountsVisible] = useState(false);
   const [specialtyCount, setSpecialtyCount] = useState(0);
@@ -132,28 +136,37 @@ function Index() {
         </div>
       </header>
 
-      <section className="hero" id="inicio">
+      <section className="hero hero-premium" id="inicio">
         <div className="hero-shape hero-shape-one"/><div className="hero-shape hero-shape-two"/>
-        <div className="site-container hero-inner">
-          <span className="eyebrow"><i/> CENTRO MÉDICO ALAMEDA • GOIÂNIA</span>
-          <h1>Saúde e cuidado em um só <em>lugar.</em></h1>
-          <p>Consultas em diversas especialidades e exames clínicos e laboratoriais, com praticidade e atenção para acompanhar você em cada fase da vida.</p>
-          <div className="hero-actions">
-            <button className="button button-primary" onClick={() => contact("Olá! Gostaria de agendar uma consulta no Centro Médico Alameda.")}><MessageCircle size={18}/> Agende pelo WhatsApp</button>
-            <a className="button button-secondary" href="#especialidades">Conheça nossos atendimentos <ArrowRight size={17}/></a>
+        <div className="site-container hero-inner hero-layout">
+          <div className="hero-copy">
+            <span className="hero-status"><i/>{clinicOpen ? "Aberto agora" : "Seg a qui, 7h às 18h · Sex, 7h às 17h"}</span>
+            <h1>Sua saúde merece <span className="hero-highlight">atenção</span> de verdade.</h1>
+            <p>O Centro Médico Alameda é uma policlínica referência no Setor Oeste, em Goiânia: consultas em 15 especialidades e exames clínicos, laboratoriais e de imagem, tudo em um só lugar.</p>
+            <div className="hero-actions">
+              <a className="button hero-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Agendar pelo WhatsApp</a>
+              <a className="button hero-specialties" href="#especialidades">Ver especialidades <ArrowRight size={17}/></a>
+            </div>
+            <div className="hero-stats">
+              <div><strong>15</strong><span>especialidades médicas</span></div>
+              <div><strong>13</strong><span>tipos de exames</span></div>
+              <div><strong>1</strong><span>só lugar: consulta + exame</span></div>
+            </div>
           </div>
-          <div className="hero-trust">
-            <span><ShieldCheck/> 15 especialidades para diferentes necessidades</span>
-            <span><Microscope/> Consultas e exames em um só lugar</span>
+          <div className="hero-photo-wrap">
+            <img className="hero-photo" src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1100&q=90" alt="Fachada e estrutura de uma clínica médica moderna, imagem ilustrativa" />
+            <span className="hero-photo-location"><MapPin size={15}/> Setor Oeste · Goiânia</span>
+            <a className="hero-float-card" href={WHATSAPP} target="_blank" rel="noreferrer"><span className="hero-float-icon"><MessageCircle size={19}/></span><span><strong>Agendamento rápido</strong><small>Chame no WhatsApp</small><b>(62) 98309-8161</b></span><ArrowRight className="hero-float-arrow" size={17}/></a>
           </div>
         </div>
       </section>
 
-      <section className="quick-info">
+      <section className="quick-info quick-info-premium">
         <div className="site-container quick-info-grid">
-          <div><span className="quick-icon"><Clock3/></span><span><small>HORÁRIO DE ATENDIMENTO</small><strong>Seg–Qui: 7h às 18h • Sex: 7h às 17h</strong></span></div>
-          <div><span className="quick-icon"><Phone/></span><span><small>FALE COM A CLÍNICA</small><strong>(62) 3285-7333</strong></span></div>
-          
+          <div><span className="quick-premium-icon"><MapPin/></span><span><small>ENDEREÇO</small><strong>Alameda das Rosas, nº 1429, Setor Oeste, Goiânia</strong></span></div>
+          <div><span className="quick-premium-icon"><Clock3/></span><span><small>HORÁRIO</small><strong>Seg a qui: 7h às 18h, Sex: 7h às 17h</strong></span></div>
+          <div><span className="quick-premium-icon"><Phone/></span><span><small>TELEFONE</small><strong>(62) 3285-7333</strong></span></div>
+          <div><span className="quick-premium-icon"><MessageCircle/></span><span><small>WHATSAPP</small><strong>(62) 98309-8161</strong></span></div>
         </div>
       </section>
 
@@ -321,10 +334,15 @@ function Index() {
         </div>
       </section>
 
-      <section className="section faq-section" id="duvidas">
+      <section className="section faq-section faq-premium" id="duvidas">
         <div className="site-container faq-layout">
-          <div className="faq-intro"><span className="eyebrow">DÚVIDAS FREQUENTES</span><h2>Informações para ajudar você.</h2><p>Se ainda precisar de ajuda, nossa equipe está à disposição para orientar seu atendimento.</p><button className="button button-primary" onClick={() => contact("Olá! Tenho uma dúvida sobre o Centro Médico Alameda.")}><MessageCircle size={17}/> Fale conosco</button></div>
-          <div className="faq-list">{faqItems.map(([q,a],i)=><article className={openFaq===i?"faq-item is-open":"faq-item"} key={q}><button onClick={() => setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={19}/></button>{openFaq===i&&<p>{a}</p>}</article>)}</div>
+          <div className="faq-intro"><span className="faq-kicker">DÚVIDAS FREQUENTES</span><h2>Perguntas e respostas</h2></div>
+          <div className="faq-list">
+            {faqItems.map(([q,a],i)=><article className={openFaq===i?"faq-item is-open":"faq-item"} key={q}>
+              <button onClick={() => setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><b className="faq-toggle">{openFaq===i?"–":"+"}</b></button>
+              {openFaq===i&&<p>{i===0?<>Pelo <a href={WHATSAPP} target="_blank" rel="noreferrer">(62) 98309-8161</a> ou pelo telefone <a href={PHONE}>(62) 3285-7333</a>. Você também pode usar o agendamento rápido aqui do site: a mensagem já vai pronta.</>:i===1?<>De segunda a quinta, das 7h às 18h. Às sextas-feiras, das 7h às 17h.</>:i===2?<>Na Alameda das Rosas, nº 1429, Setor Oeste, Goiânia. <a href={MAPS} target="_blank" rel="noreferrer">Abrir no mapa e traçar rota →</a></>:i===3?<>Sim. A clínica reúne 15 especialidades médicas e exames clínicos, laboratoriais e de imagem — como tomografia computadorizada, ultrassonografia, endoscopia e colonoscopia — tudo no mesmo endereço.</>:<>Alguns exames, como endoscopia, colonoscopia e exames laboratoriais, podem exigir preparo ou jejum. Ao agendar pelo <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>, a equipe passa todas as orientações para o seu exame.</>}</p>}
+            </article>)}
+          </div>
         </div>
       </section>
 
